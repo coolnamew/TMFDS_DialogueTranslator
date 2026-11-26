@@ -1,0 +1,650 @@
+0 MonoBehaviour Base
+ 0 PPtr<GameObject> m_GameObject
+  0 int m_FileID = 0
+  0 SInt64 m_PathID = 0
+ 1 UInt8 m_Enabled = 1
+ 0 PPtr<MonoScript> m_Script
+  0 int m_FileID = 1
+  0 SInt64 m_PathID = 1572
+ 1 string m_Name = "Doppler Break #0"
+ 1 UInt8 replay = 1
+ 1 string logName = "The Mission"
+ 0 int dialogueType = 3
+ 1 UInt8 isHint = 0
+ 1 string raw = "D: $animD23I am Dr. Douglass Doppler, #2head of Materials science for the American Space Agency. @$animD19I am joined by astronomer Dr. Akers, @$animD20computer programmer Dr. Bautista, @$animD21linguist Dr. Collins, @$animD22and translator Translator. \n\nA: So why are we here?\n\nD: This morning, #2May 13th,#2 1973. @$animD00We begin the investigation of the world's first Extraterrestrial Contact. \n\nC: So we're not alone... \n\nA: And we're the first to know. \n\nB: Hm. \n\nD: $animD21Ten days ago, #3a meteor crashed down in Cape Espenberg, #1Alaska. \n\nC: $animD21Though that is beyond my expertise, #2meteors land quite often. @What is the cause for investigation? \n\nD: This meteor has an antenna, #2from which it is broadcasting a radio transmission. @A single signal, #1lasting about, @$animD06Let me see here... @$animD210.8066 seconds. @$animD20Then it pauses for just as long, #2and repeats again. \n\nB: Hmm. #3The antenna was not added after it was recovered?\n\nD: $animD06Nope. @Geoseismic stations detected the meteor's crash landing. @Then a naval boat immediately picked up the unusual signal on its radio, @$animD20before the meteor was ever recovered. @This is without a doubt the work of an extraterrestrial lifeform. @$animD22An advanced one at that. \n\nC: $animD21The signal transmits for 0.8066 seconds, #2then pauses, #2then resumes. @Your hypothesis? \n\nD: It's waiting for a response. \n\r\nA: The signal, #1$animD19what frequency are we lookin' at? \r\n\r\nD: It's, #1uh, #1$animD06roughly 1.42 million kilohertz. \r\n\r\nA: Then we are lucky that a world class astronomer like me is here!! \r\n\r\nD: $animD19Dr. Akers? #2This means something to you?\r\n\r\nA: It's the Hydrogen Line!! @Hydrogen atoms, #1when their electron changes spin, #1they release electromagnetic radiation, @and it's always at exactly that frequency:#1 1,420,405 kHz! \n\nC: $animD21That's beyond my expertise. @Put simply, #3what is significant about that frequency? \n\nA: It's a universal constant!\n\nD: $animD19So it's the same frequency everytime? \n\nA: Everytime, #2everywhere, #2no matter where you are in the universe! \r\n\r\nD: $animD00Looks like I built the right team with you four. @$animD20Dr. Bautista, #1take them to the control room. @Get the team set up on the computer @and start broadcasting transmissions. \r\n\r\nC: $animD21What do we broadcast? \r\n\r\nD: $animD22That is up to Translator. @Figure out what it is the aliens want to say. @Uncover their message. @For all of humanity. @That's your mission. #2$animD03Good luck. #4$animD23\r\n"
+ 1 string processedRaw = "D: I am Dr. Douglass Doppler, head of Materials science for the American Space Agency. I am joined by astronomer Dr. Akers, computer programmer Dr. Bautista, linguist Dr. Collins, and translator Translator. \n\nA: So why are we here?\n\nD: This morning, May 13th, 1973. We begin the investigation of the world's first Extraterrestrial Contact. \n\nC: So we're not alone... \n\nA: And we're the first to know. \n\nB: Hm. \n\nD: Ten days ago, a meteor crashed down in Cape Espenberg, Alaska. \n\nC: Though that is beyond my expertise, meteors land quite often. What is the cause for investigation? \n\nD: This meteor has an antenna, from which it is broadcasting a radio transmission. A single signal, lasting about, Let me see here... 0.8066 seconds. Then it pauses for just as long, and repeats again. \n\nB: Hmm. The antenna was not added after it was recovered?\n\nD: Nope. Geoseismic stations detected the meteor's crash landing. Then a naval boat immediately picked up the unusual signal on its radio, before the meteor was ever recovered. This is without a doubt the work of an extraterrestrial lifeform. An advanced one at that. \n\nC: The signal transmits for 0.8066 seconds, then pauses, then resumes. Your hypothesis? \n\nD: It's waiting for a response. \n\r\nA: The signal, what frequency are we lookin' at? \r\n\r\nD: It's, uh, roughly 1.42 million kilohertz. \r\n\r\nA: Then we are lucky that a world class astronomer like me is here!! \r\n\r\nD: Dr. Akers? This means something to you?\r\n\r\nA: It's the Hydrogen Line!! Hydrogen atoms, when their electron changes spin, they release electromagnetic radiation, and it's always at exactly that frequency: 1,420,405 kHz! \n\nC: That's beyond my expertise. Put simply, what is significant about that frequency? \n\nA: It's a universal constant!\n\nD: So it's the same frequency everytime? \n\nA: Everytime, everywhere, no matter where you are in the universe! \r\n\r\nD: Looks like I built the right team with you four. Dr. Bautista, take them to the control room. Get the team set up on the computer and start broadcasting transmissions. \r\n\r\nC: What do we broadcast? \r\n\r\nD: That is up to Translator. Figure out what it is the aliens want to say. Uncover their message. For all of humanity. That's your mission. Good luck. \r\n"
+ 0 int uniqueID = 8
+ 0 DialogueFrame frames
+  1 Array Array (25 items)
+   0 int size = 25
+   [0]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (6 items)
+       0 int size = 6
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD23I съешь ещё этих мягких французских булок, да выпей чаю "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "head of Materials science for the American Space Agency. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.71
+       [2]
+        0 DialoguePart data
+         1 string txt = "$animD19I am joined by astronomer Dr. Akers, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.35
+       [3]
+        0 DialoguePart data
+         1 string txt = "$animD20computer programmer Dr. Bautista, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.26
+       [4]
+        0 DialoguePart data
+         1 string txt = "$animD21linguist Dr. Collins, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.9
+       [5]
+        0 DialoguePart data
+         1 string txt = "$animD22and translator Translator. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.05
+     0 float msgDelay = 0.8
+   [1]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "So why are we here?съешь ещё этих мягких французских булок, да выпей чаю"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.5699999
+     0 float msgDelay = 0.3
+   [2]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (4 items)
+       0 int size = 4
+       [0]
+        0 DialoguePart data
+         1 string txt = "This morning, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "May 13th,"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.20165
+       [2]
+        0 DialoguePart data
+         1 string txt = " 1973. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.21
+       [3]
+        0 DialoguePart data
+         1 string txt = "$animD00We begin the investigation of the world's first Extraterrestrial Contact. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 3.46
+     0 float msgDelay = 0.6
+   [3]
+    0 DialogueFrame data
+     0 int speaker = 2
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "So we're not alone... съешь ещё этих мягких французских булок, да выпей чаю"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.66
+     0 float msgDelay = 0.3
+   [4]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "And we're the first to know. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.87
+     0 float msgDelay = 0.3
+   [5]
+    0 DialogueFrame data
+     0 int speaker = 1
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "Hm. съешь ещё этих мягких французских булок, да выпей чаю"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.12
+     0 float msgDelay = 0.3
+   [6]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (3 items)
+       0 int size = 3
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD21Ten days ago, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.30247498
+       [1]
+        0 DialoguePart data
+         1 string txt = "a meteor crashed down in Cape Espenberg, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.100825
+       [2]
+        0 DialoguePart data
+         1 string txt = "Alaska. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.24
+     0 float msgDelay = 0.5
+   [7]
+    0 DialogueFrame data
+     0 int speaker = 2
+     0 DialoguePart dialogueParts
+      1 Array Array (3 items)
+       0 int size = 3
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD21Though that is beyond my expertise, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "meteors land quite often. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.78
+       [2]
+        0 DialoguePart data
+         1 string txt = "What is the cause for investigation? "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.11
+     0 float msgDelay = 0.5
+   [8]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (8 items)
+       0 int size = 8
+       [0]
+        0 DialoguePart data
+         1 string txt = "This meteor has an antenna, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "from which it is broadcasting a radio transmission. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.56
+       [2]
+        0 DialoguePart data
+         1 string txt = "A single signal, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.100825
+       [3]
+        0 DialoguePart data
+         1 string txt = "lasting about, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.45
+       [4]
+        0 DialoguePart data
+         1 string txt = "$animD06Let me see here... "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.81
+       [5]
+        0 DialoguePart data
+         1 string txt = "$animD210.8066 seconds. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.72
+       [6]
+        0 DialoguePart data
+         1 string txt = "$animD20Then it pauses for just as long, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [7]
+        0 DialoguePart data
+         1 string txt = "and repeats again. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.5699999
+     0 float msgDelay = 1
+   [9]
+    0 DialogueFrame data
+     0 int speaker = 1
+     0 DialoguePart dialogueParts
+      1 Array Array (2 items)
+       0 int size = 2
+       [0]
+        0 DialoguePart data
+         1 string txt = "Hmm. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.30247498
+       [1]
+        0 DialoguePart data
+         1 string txt = "The antenna was not added after it was recovered?"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.47
+     0 float msgDelay = 0.4
+   [10]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (6 items)
+       0 int size = 6
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD06Nope. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.42
+       [1]
+        0 DialoguePart data
+         1 string txt = "Geoseismic stations detected the meteor's crash landing. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.71
+       [2]
+        0 DialoguePart data
+         1 string txt = "Then a naval boat immediately picked up the unusual signal on its radio, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 3.19
+       [3]
+        0 DialoguePart data
+         1 string txt = "$animD20before the meteor was ever recovered. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.3799999
+       [4]
+        0 DialoguePart data
+         1 string txt = "This is without a doubt the work of an extraterrestrial lifeform. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.98
+       [5]
+        0 DialoguePart data
+         1 string txt = "$animD22An advanced one at that. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.99
+     0 float msgDelay = 0.8
+   [11]
+    0 DialogueFrame data
+     0 int speaker = 2
+     0 DialoguePart dialogueParts
+      1 Array Array (4 items)
+       0 int size = 4
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD21The signal transmits for 0.8066 seconds, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "then pauses, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.20165
+       [2]
+        0 DialoguePart data
+         1 string txt = "then resumes. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.42
+       [3]
+        0 DialoguePart data
+         1 string txt = "Your hypothesis? "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.51
+     0 float msgDelay = 0.6
+   [12]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "It's waiting for a response. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.87
+     0 float msgDelay = 0.3
+   [13]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (2 items)
+       0 int size = 2
+       [0]
+        0 DialoguePart data
+         1 string txt = "The signal, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.100825
+       [1]
+        0 DialoguePart data
+         1 string txt = "$animD19what frequency are we lookin' at? \r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.29
+     0 float msgDelay = 0.4
+   [14]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (3 items)
+       0 int size = 3
+       [0]
+        0 DialoguePart data
+         1 string txt = "It's, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.100825
+       [1]
+        0 DialoguePart data
+         1 string txt = "uh, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.100825
+       [2]
+        0 DialoguePart data
+         1 string txt = "$animD06roughly 1.42 million kilohertz. \r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.23
+     0 float msgDelay = 0.5
+   [15]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "Then we are lucky that a world class astronomer like me is here!! \r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 3.01
+     0 float msgDelay = 0.3
+   [16]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (2 items)
+       0 int size = 2
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD19Dr. Akers? "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "This means something to you?\r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.87
+     0 float msgDelay = 0.4
+   [17]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (6 items)
+       0 int size = 6
+       [0]
+        0 DialoguePart data
+         1 string txt = "It's the Hydrogen Line!! "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.75
+       [1]
+        0 DialoguePart data
+         1 string txt = "Hydrogen atoms, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.100825
+       [2]
+        0 DialoguePart data
+         1 string txt = "when their electron changes spin, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.100825
+       [3]
+        0 DialoguePart data
+         1 string txt = "they release electromagnetic radiation, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.2
+       [4]
+        0 DialoguePart data
+         1 string txt = "and it's always at exactly that frequency:"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.100825
+       [5]
+        0 DialoguePart data
+         1 string txt = " 1,420,405 kHz! "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.48
+     0 float msgDelay = 0.8
+   [18]
+    0 DialogueFrame data
+     0 int speaker = 2
+     0 DialoguePart dialogueParts
+      1 Array Array (3 items)
+       0 int size = 3
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD21That's beyond my expertise. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.08
+       [1]
+        0 DialoguePart data
+         1 string txt = "Put simply, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.30247498
+       [2]
+        0 DialoguePart data
+         1 string txt = "what is significant about that frequency? "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.26
+     0 float msgDelay = 0.5
+   [19]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "It's a universal constant!"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.78
+     0 float msgDelay = 0.3
+   [20]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD19So it's the same frequency everytime? "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.3799999
+     0 float msgDelay = 0.3
+   [21]
+    0 DialogueFrame data
+     0 int speaker = 0
+     0 DialoguePart dialogueParts
+      1 Array Array (3 items)
+       0 int size = 3
+       [0]
+        0 DialoguePart data
+         1 string txt = "Everytime, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [1]
+        0 DialoguePart data
+         1 string txt = "everywhere, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.20165
+       [2]
+        0 DialoguePart data
+         1 string txt = "no matter where you are in the universe! \r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 2.26
+     0 float msgDelay = 0.5
+   [22]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (5 items)
+       0 int size = 5
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD00Looks like I built the right team with you four. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.71
+       [1]
+        0 DialoguePart data
+         1 string txt = "$animD20Dr. Bautista, "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.100825
+       [2]
+        0 DialoguePart data
+         1 string txt = "take them to the control room. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.93
+       [3]
+        0 DialoguePart data
+         1 string txt = "Get the team set up on the computer "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.08
+       [4]
+        0 DialoguePart data
+         1 string txt = "and start broadcasting transmissions. \r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.17
+     0 float msgDelay = 0.7
+   [23]
+    0 DialogueFrame data
+     0 int speaker = 2
+     0 DialoguePart dialogueParts
+      1 Array Array (1 items)
+       0 int size = 1
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD21What do we broadcast? \r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.93
+     0 float msgDelay = 0.3
+   [24]
+    0 DialogueFrame data
+     0 int speaker = 3
+     0 DialoguePart dialogueParts
+      1 Array Array (7 items)
+       0 int size = 7
+       [0]
+        0 DialoguePart data
+         1 string txt = "$animD22That is up to Translator. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.02
+       [1]
+        0 DialoguePart data
+         1 string txt = "Figure out what it is the aliens want to say. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 2.3799999
+       [2]
+        0 DialoguePart data
+         1 string txt = "Uncover their message. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.6899999
+       [3]
+        0 DialoguePart data
+         1 string txt = "For all of humanity. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 1.63
+       [4]
+        0 DialoguePart data
+         1 string txt = "That's your mission. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 1
+         0 float msgDelay = 0.20165
+       [5]
+        0 DialoguePart data
+         1 string txt = "$animD03Good luck. "
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 0.4033
+       [6]
+        0 DialoguePart data
+         1 string txt = "$animD23\r"
+         0 float charDelay = 0
+         1 UInt8 clearPrev = 0
+         0 float msgDelay = 1.27
+     0 float msgDelay = 0.90000004
