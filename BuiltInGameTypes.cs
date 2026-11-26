@@ -65,6 +65,16 @@ namespace TMFDS_DialogueTranslator
         /// The actuall lines, separated by speaker
         /// </summary>
         public DialogueFrame[] frames;
+        public DialogueChunk (bool _replay, string _logName, DialogueType _dialogueType, bool _isHint, int _uniqueID, int dialogueFrameCount)
+        {
+            replay = _replay;
+            logName = _logName;
+            dialogueType = _dialogueType;
+            isHint = _isHint;
+            uniqueID = _uniqueID;
+            frames = new DialogueFrame[dialogueFrameCount];
+            frames[0] = new DialogueFrame(Speaker.Alan, 0, 1);
+        }
         public static string RemoveAnimCommands(string str)
         {
             for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
@@ -108,6 +118,13 @@ namespace TMFDS_DialogueTranslator
         /// Delay of lines
         /// </summary>
         public float msgDelay;
+        public DialogueFrame(Speaker _speaker, float _msgDelay, int dialoguePartsCount)
+        {
+            speaker = _speaker;
+            msgDelay = _msgDelay;
+            dialogueParts = new DialoguePart[dialoguePartsCount];
+            dialogueParts[0] = new DialoguePart("", 0, true, 0);
+        }
         public string GetMergedDialogueString()
         {
             StringBuilder stringBuilder = new StringBuilder();
@@ -143,5 +160,12 @@ namespace TMFDS_DialogueTranslator
         /// Time after this line before the next line
         /// </summary>
         public float msgDelay;
+        public DialoguePart(string _txt, float _charDelay, bool _clearPrev, float _msgDelay)
+        {
+            txt = _txt;
+            charDelay = _charDelay;
+            clearPrev = _clearPrev;
+            msgDelay = _msgDelay;
+        }
     }
 }

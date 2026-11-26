@@ -30,9 +30,14 @@
         {
             splitContainer = new SplitContainer();
             lbFiles = new ListBox();
-            openFileDialog1 = new OpenFileDialog();
+            gbDialogues = new GroupBox();
+            btnSave = new Button();
+            logNameTranslation = new TextBox();
+            logNameOriginal = new TextBox();
+            openFileDialog = new OpenFileDialog();
             ((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
             splitContainer.Panel1.SuspendLayout();
+            splitContainer.Panel2.SuspendLayout();
             splitContainer.SuspendLayout();
             SuspendLayout();
             // 
@@ -45,6 +50,13 @@
             // splitContainer.Panel1
             // 
             splitContainer.Panel1.Controls.Add(lbFiles);
+            // 
+            // splitContainer.Panel2
+            // 
+            splitContainer.Panel2.Controls.Add(gbDialogues);
+            splitContainer.Panel2.Controls.Add(btnSave);
+            splitContainer.Panel2.Controls.Add(logNameTranslation);
+            splitContainer.Panel2.Controls.Add(logNameOriginal);
             splitContainer.Size = new Size(800, 450);
             splitContainer.SplitterDistance = 266;
             splitContainer.TabIndex = 0;
@@ -58,10 +70,46 @@
             lbFiles.Size = new Size(266, 450);
             lbFiles.TabIndex = 0;
             // 
-            // openFileDialog1
+            // gbDialogues
             // 
-            openFileDialog1.FileName = "openFileDialog";
-            openFileDialog1.FileOk += this.openFileDialog1_FileOk;
+            gbDialogues.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            gbDialogues.Location = new Point(15, 83);
+            gbDialogues.Name = "gbDialogues";
+            gbDialogues.Size = new Size(503, 326);
+            gbDialogues.TabIndex = 3;
+            gbDialogues.TabStop = false;
+            // 
+            // btnSave
+            // 
+            btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSave.Location = new Point(443, 415);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(75, 23);
+            btnSave.TabIndex = 2;
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = true;
+            // 
+            // logNameTranslation
+            // 
+            logNameTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            logNameTranslation.Location = new Point(15, 54);
+            logNameTranslation.Name = "logNameTranslation";
+            logNameTranslation.Size = new Size(503, 23);
+            logNameTranslation.TabIndex = 1;
+            // 
+            // logNameOriginal
+            // 
+            logNameOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            logNameOriginal.Location = new Point(14, 18);
+            logNameOriginal.Name = "logNameOriginal";
+            logNameOriginal.ReadOnly = true;
+            logNameOriginal.Size = new Size(504, 23);
+            logNameOriginal.TabIndex = 0;
+            // 
+            // openFileDialog
+            // 
+            openFileDialog.FileName = "openFileDialog";
+            openFileDialog.FileOk += openFileDialog_FileOk;
             // 
             // MainForm
             // 
@@ -72,6 +120,8 @@
             Name = "MainForm";
             Text = "Form1";
             splitContainer.Panel1.ResumeLayout(false);
+            splitContainer.Panel2.ResumeLayout(false);
+            splitContainer.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer).EndInit();
             splitContainer.ResumeLayout(false);
             ResumeLayout(false);
@@ -81,6 +131,10 @@
 
         private SplitContainer splitContainer;
         private ListBox lbFiles;
-        private OpenFileDialog openFileDialog1;
+        private OpenFileDialog openFileDialog;
+        private TextBox logNameTranslation;
+        private TextBox logNameOriginal;
+        private Button btnSave;
+        private GroupBox gbDialogues;
     }
 }
