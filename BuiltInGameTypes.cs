@@ -36,35 +36,35 @@ namespace TMFDS_DialogueTranslator
         /// that depend on and expect Dialogue Chunks to play and complete. 
         /// These will still not be logged multiple times.
         /// </summary>
-        public bool replay;
+        public readonly bool replay;
         /// <summary>
         /// The name this dialogue given in Logs
         /// </summary>
-        public string logName;
+        public readonly string logName;
         /// <summary>
         /// Type of dialogue
         /// </summary>
-        public DialogueType dialogueType;
+        public readonly DialogueType dialogueType;
         /// <summary>
         /// Is this dialogue a hint
         /// </summary>
-        public bool isHint;
+        public readonly bool isHint;
         /// <summary>
         /// All dialogue in one string
         /// </summary>
-        public string raw;
+        public string raw = "";
         /// <summary>
         /// raw, but without all of the parser tokens.
         /// </summary>
-        public string processedRaw;
+        public string processedRaw = "";
         /// <summary>
         /// ID of dialogue. Do not touch
         /// </summary>
-        public int uniqueID;
+        public readonly int uniqueID;
         /// <summary>
         /// The actuall lines, separated by speaker
         /// </summary>
-        public DialogueFrame[] frames;
+        public readonly DialogueFrame[] frames;
         public DialogueChunk (bool _replay, string _logName, DialogueType _dialogueType, bool _isHint, int _uniqueID, int dialogueFrameCount)
         {
             replay = _replay;
@@ -73,7 +73,8 @@ namespace TMFDS_DialogueTranslator
             isHint = _isHint;
             uniqueID = _uniqueID;
             frames = new DialogueFrame[dialogueFrameCount];
-            frames[0] = new DialogueFrame(Speaker.Alan, 0, 1);
+            frames[0] = new DialogueFrame(Speaker.Alan, 0, 2);
+            frames[1] = new DialogueFrame(Speaker.BScientist, 0, 2);
         }
         public static string RemoveAnimCommands(string str)
         {
@@ -109,30 +110,31 @@ namespace TMFDS_DialogueTranslator
         /// <summary>
         /// Speaker
         /// </summary>
-        public Speaker speaker;
+        public readonly Speaker speaker;
         /// <summary>
         /// Lines of dialogue
         /// </summary>
-        public DialoguePart[] dialogueParts;
+        public readonly DialoguePart[] dialogueParts;
         /// <summary>
         /// Delay of lines
         /// </summary>
-        public float msgDelay;
+        public readonly float msgDelay;
         public DialogueFrame(Speaker _speaker, float _msgDelay, int dialoguePartsCount)
         {
             speaker = _speaker;
             msgDelay = _msgDelay;
             dialogueParts = new DialoguePart[dialoguePartsCount];
-            dialogueParts[0] = new DialoguePart("", 0, true, 0);
+            dialogueParts[0] = new DialoguePart("blah blah blah", 0, true, 0);
+            dialogueParts[1] = new DialoguePart("blah but again!", 0, true, 0);
         }
         public string GetMergedDialogueString()
         {
-            StringBuilder stringBuilder = new StringBuilder();
+            StringBuilder stringBuilder = new ();
             for (int i = 0; i < dialogueParts.Length; i++)
             {
                 if (i != 0 && dialogueParts[i].clearPrev && dialogueParts[i - 1].txt[0] != ' ')
                 {
-                    stringBuilder.Append(" ");
+                    stringBuilder.Append(' ');
                 }
                 stringBuilder.Append(dialogueParts[i].txt);
             }
@@ -151,15 +153,15 @@ namespace TMFDS_DialogueTranslator
         /// <summary>
         /// Speed with which game draws this line
         /// </summary>
-        public float charDelay;
+        public readonly float charDelay;
         /// <summary>
         /// Should game clear previous line before drawing this one
         /// </summary>
-        public bool clearPrev;
+        public readonly bool clearPrev;
         /// <summary>
         /// Time after this line before the next line
         /// </summary>
-        public float msgDelay;
+        public readonly float msgDelay;
         public DialoguePart(string _txt, float _charDelay, bool _clearPrev, float _msgDelay)
         {
             txt = _txt;

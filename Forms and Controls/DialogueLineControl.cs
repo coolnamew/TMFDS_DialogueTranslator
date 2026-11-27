@@ -10,6 +10,7 @@ namespace TMFDS_DialogueTranslator
 {
     public partial class DialogueLineControl : UserControl
     {
+        DialoguePart Part;
         public DialogueLineControl()
         {
             InitializeComponent();
@@ -17,6 +18,8 @@ namespace TMFDS_DialogueTranslator
         public DialogueLineControl(DialoguePart part)
         {
             InitializeComponent();
+            Part = part;
+            lineOriginal.Text = part.txt;
         }
     }
 }

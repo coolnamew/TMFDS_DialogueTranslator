@@ -56,10 +56,11 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Controls.Add(lineTranslation);
             Controls.Add(lineOriginal);
             Name = "DialogueLineControl";
-            Size = new Size(268, 66);
+            Size = new Size(268, 63);
             ResumeLayout(false);
             PerformLayout();
         }
