@@ -25,7 +25,7 @@
        0 int size = 6
        [0]
         0 DialoguePart data
-         1 string txt = "$animD23I съешь ещё этих мягких французских булок, да выпей чаю "
+         1 string txt = "$animD23I am Dr. Douglass Doppler,"
          0 float charDelay = 0
          1 UInt8 clearPrev = 1
          0 float msgDelay = 0.20165
@@ -68,7 +68,7 @@
        0 int size = 1
        [0]
         0 DialoguePart data
-         1 string txt = "So why are we here?съешь ещё этих мягких французских булок, да выпей чаю"
+         1 string txt = "So why are we here?"
          0 float charDelay = 0
          1 UInt8 clearPrev = 1
          0 float msgDelay = 1.5699999
@@ -112,7 +112,7 @@
        0 int size = 1
        [0]
         0 DialoguePart data
-         1 string txt = "So we're not alone... съешь ещё этих мягких французских булок, да выпей чаю"
+         1 string txt = "So we're not alone..."
          0 float charDelay = 0
          1 UInt8 clearPrev = 1
          0 float msgDelay = 1.66
@@ -138,7 +138,7 @@
        0 int size = 1
        [0]
         0 DialoguePart data
-         1 string txt = "Hm. съешь ещё этих мягких французских булок, да выпей чаю"
+         1 string txt = "Hm."
          0 float charDelay = 0
          1 UInt8 clearPrev = 1
          0 float msgDelay = 1.12

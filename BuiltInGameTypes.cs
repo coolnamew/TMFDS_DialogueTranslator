@@ -40,7 +40,7 @@ namespace TMFDS_DialogueTranslator
         /// <summary>
         /// The name this dialogue given in Logs
         /// </summary>
-        public readonly string logName;
+        public string logName;
         /// <summary>
         /// Type of dialogue
         /// </summary>
@@ -73,8 +73,6 @@ namespace TMFDS_DialogueTranslator
             isHint = _isHint;
             uniqueID = _uniqueID;
             frames = new DialogueFrame[dialogueFrameCount];
-            frames[0] = new DialogueFrame(Speaker.Alan, 0, 2);
-            frames[1] = new DialogueFrame(Speaker.BScientist, 0, 2);
         }
         public static string RemoveAnimCommands(string str)
         {
@@ -118,14 +116,12 @@ namespace TMFDS_DialogueTranslator
         /// <summary>
         /// Delay of lines
         /// </summary>
-        public readonly float msgDelay;
-        public DialogueFrame(Speaker _speaker, float _msgDelay, int dialoguePartsCount)
+        public readonly double msgDelay;
+        public DialogueFrame(Speaker _speaker, double _msgDelay, DialoguePart[] parts)
         {
             speaker = _speaker;
             msgDelay = _msgDelay;
-            dialogueParts = new DialoguePart[dialoguePartsCount];
-            dialogueParts[0] = new DialoguePart("blah blah blah", 0, true, 0);
-            dialogueParts[1] = new DialoguePart("blah but again!", 0, true, 0);
+            dialogueParts = parts;
         }
         public string GetMergedDialogueString()
         {
@@ -153,7 +149,7 @@ namespace TMFDS_DialogueTranslator
         /// <summary>
         /// Speed with which game draws this line
         /// </summary>
-        public readonly float charDelay;
+        public readonly double charDelay;
         /// <summary>
         /// Should game clear previous line before drawing this one
         /// </summary>
@@ -161,8 +157,8 @@ namespace TMFDS_DialogueTranslator
         /// <summary>
         /// Time after this line before the next line
         /// </summary>
-        public readonly float msgDelay;
-        public DialoguePart(string _txt, float _charDelay, bool _clearPrev, float _msgDelay)
+        public readonly double msgDelay;
+        public DialoguePart(string _txt, double _charDelay, bool _clearPrev, double _msgDelay)
         {
             txt = _txt;
             charDelay = _charDelay;
