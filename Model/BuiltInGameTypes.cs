@@ -30,6 +30,7 @@ namespace TMFDS_DialogueTranslator.Model
     /// </summary>
     public class DialogueChunk
     {
+        private string _raw = "";
         /// <summary>
         /// Will play again (without being logged), if called for again. 
         /// Useful for catching bugs with Doppler Breaks and other events 
@@ -52,11 +53,36 @@ namespace TMFDS_DialogueTranslator.Model
         /// <summary>
         /// All dialogue in one string
         /// </summary>
-        public string raw = "";
+        public string raw 
+        { 
+            get
+            {
+                if (_raw != "") { return _raw; }
+                string result = "\"";
+                for (int i = 0; i < frames.Length; i++)
+                {
+                    result += frames[i].speaker switch
+                    {
+                        Speaker.Alan => Settings.Instance.AcronimA,
+                        Speaker.BScientist => Settings.Instance.AcronimB,
+                        Speaker.Carrie => Settings.Instance.AcronimC,
+                        Speaker.Doppler => Settings.Instance.AcronimD,
+                        Speaker.AutoLog => Settings.Instance.AcronimL,
+                        Speaker.Pilot => Settings.Instance.AcronimP,
+                        Speaker.Qopilot => Settings.Instance.AcronimQ,
+                        _ => "error",
+                    };
+                    result += ": " + frames[i].GetMergedDialogueString() + "\\n\\n";
+                }
+                result += "\"";
+                _raw = result;
+                return _raw;
+            } 
+        }
         /// <summary>
         /// raw, but without all of the parser tokens.
         /// </summary>
-        public string processedRaw = "";
+        public string processedRaw => RemoveAnimCommands(raw);
         /// <summary>
         /// ID of dialogue. Do not touch
         /// </summary>
