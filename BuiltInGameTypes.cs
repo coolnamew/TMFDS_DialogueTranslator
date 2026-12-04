@@ -68,7 +68,7 @@ namespace TMFDS_DialogueTranslator
         public DialogueChunk (bool _replay, string _logName, DialogueType _dialogueType, bool _isHint, int _uniqueID, int dialogueFrameCount)
         {
             replay = _replay;
-            logName = _logName;
+            logName = _logName.Trim().Trim('\"');
             dialogueType = _dialogueType;
             isHint = _isHint;
             uniqueID = _uniqueID;
@@ -160,7 +160,7 @@ namespace TMFDS_DialogueTranslator
         public readonly double msgDelay;
         public DialoguePart(string _txt, double _charDelay, bool _clearPrev, double _msgDelay)
         {
-            txt = _txt;
+            txt = _txt.Trim().Trim('\"');
             charDelay = _charDelay;
             clearPrev = _clearPrev;
             msgDelay = _msgDelay;

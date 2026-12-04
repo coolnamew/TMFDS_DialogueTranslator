@@ -94,13 +94,14 @@
             logNameTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             logNameTranslation.Location = new Point(15, 54);
             logNameTranslation.Name = "logNameTranslation";
+            logNameTranslation.PlaceholderText = "Translated log entry name....";
             logNameTranslation.Size = new Size(503, 23);
             logNameTranslation.TabIndex = 1;
             // 
             // logNameOriginal
             // 
             logNameOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            logNameOriginal.Location = new Point(14, 18);
+            logNameOriginal.Location = new Point(15, 25);
             logNameOriginal.Name = "logNameOriginal";
             logNameOriginal.ReadOnly = true;
             logNameOriginal.Size = new Size(504, 23);
@@ -118,7 +119,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(splitContainer);
             Name = "MainForm";
-            Text = "Form1";
+            Text = "The Message From Deep Space Dialogue Translator";
             splitContainer.Panel1.ResumeLayout(false);
             splitContainer.Panel2.ResumeLayout(false);
             splitContainer.Panel2.PerformLayout();

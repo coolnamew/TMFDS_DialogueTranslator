@@ -7,6 +7,7 @@ namespace TMFDS_DialogueTranslator
         {
             InitializeComponent();
             CurrentDialogue = DialogueFileManager.ReadDialogueFile();
+            DialogueFileManager.WriteDialogueFile(CurrentDialogue);
             PutDialogueIntoGUI();
         }
         public void PutDialogueIntoGUI()

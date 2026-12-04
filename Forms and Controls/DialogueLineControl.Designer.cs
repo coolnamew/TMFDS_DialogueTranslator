@@ -48,6 +48,7 @@
             lineTranslation.Location = new Point(3, 31);
             lineTranslation.Multiline = true;
             lineTranslation.Name = "lineTranslation";
+            lineTranslation.PlaceholderText = "Translated line...";
             lineTranslation.Size = new Size(262, 29);
             lineTranslation.TabIndex = 1;
             // 

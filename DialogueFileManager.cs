@@ -1,27 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq.Expressions;
-using System.Text;
-using static System.Windows.Forms.LinkLabel;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ProgressBar;
-using System.Text.Json;
-
-namespace TMFDS_DialogueTranslator
+﻿namespace TMFDS_DialogueTranslator
 {
     public static class DialogueFileManager
     {
         public static string CurrentFileName = "Dialogue Example.txt";
 
         private static UnityFileHeader? CurrentHeader = null;
-        private readonly static Dictionary<string, string> FieldTypePairs = [];
         private static bool StringToBool(string str)
         {
+            str = str.Trim();
             return str switch
             {
                 "0" => false,
                 "1" => true,
-                _ => false,
+                _ => throw new ArgumentOutOfRangeException(str),
             };
         }
 
@@ -117,17 +108,62 @@ namespace TMFDS_DialogueTranslator
                     values.Clear();
                 }
             }
-            JsonSerializerOptions o = new();
-            o.IncludeFields = true;
-            MessageBox.Show(JsonSerializer.Serialize(chunk,o));
+            //JsonSerializerOptions o = new();
+            //o.IncludeFields = true;
+            //MessageBox.Show(JsonSerializer.Serialize(chunk, o));
             return chunk;
+        }
+        public static void WriteDialogueFile(DialogueChunk chunk)
+        {
+            using (StreamWriter stream = new("written_" + CurrentFileName))
+            {
+                stream.WriteLine("0 MonoBehaviour Base");
+                stream.WriteLine(" 0 PPtr<GameObject> m_GameObject");
+                stream.WriteLine("  0 int m_FileID = " + CurrentHeader!.GameObject_FileID);
+                stream.WriteLine("  0 SInt64 m_PathID = " + CurrentHeader!.GameObject_PathID);
+                stream.WriteLine(" 1 UInt8 m_Enabled = " + Convert.ToInt32(CurrentHeader!.GameObject_Enabled));
+                stream.WriteLine(" 0 PPtr<MonoScript> m_Script");
+                stream.WriteLine("  0 int m_FileID = " + CurrentHeader!.Script_FileID);
+                stream.WriteLine("  0 SInt64 m_PathID = " + CurrentHeader!.Script_PathID);
+                stream.WriteLine($" 1 string m_Name = \"{CurrentHeader!.Script_Name}\"");
+
+                stream.WriteLine(" 1 UInt8 replay = " + Convert.ToInt32(chunk.replay));
+                stream.WriteLine($" 1 string logName = \"{chunk.logName}\"");
+                stream.WriteLine(" 0 int dialogueType = " + (int)chunk.dialogueType);
+                stream.WriteLine(" 1 UInt8 isHint = " + Convert.ToInt32(chunk.isHint));
+                stream.WriteLine(" 1 string raw = " + chunk.raw); // TODO
+                stream.WriteLine(" 1 string processedRaw = " + chunk.processedRaw); // TODO
+                stream.WriteLine(" 0 int uniqueID = " + chunk.uniqueID);
+
+                stream.WriteLine(" 0 DialogueFrame frames");
+                stream.WriteLine($"  1 Array Array ({chunk.frames.Length} items)");
+                stream.WriteLine("   0 int size = " + chunk.frames.Length);
+                for (int i = 0; i < chunk.frames.Length; i++)
+                {
+                    stream.WriteLine($"   [{i}]");
+                    stream.WriteLine("    0 DialogueFrame data");
+                    stream.WriteLine("     0 int speaker = " + (int) chunk.frames[i].speaker);
+                    stream.WriteLine("     0 DialoguePart dialogueParts");
+                    stream.WriteLine($"      1 Array Array ({chunk.frames[i].dialogueParts.Length} items)");
+                    stream.WriteLine("       0 int size = " + chunk.frames[i].dialogueParts.Length);
+                    for( int j = 0; j < chunk.frames[i].dialogueParts.Length; j++)
+                    {
+                        DialoguePart part = chunk.frames[i].dialogueParts[j];
+                        stream.WriteLine($"       [{j}]");
+                        stream.WriteLine("        0 DialoguePart data");
+                        stream.WriteLine($"         1 string txt = \"{part.txt}\"");
+                        stream.WriteLine("         0 float charDelay = " + part.charDelay);
+                        stream.WriteLine("         1 UInt8 clearPrev = " + Convert.ToInt32(part.clearPrev));
+                        stream.WriteLine("         0 float msgDelay = " + part.msgDelay);
+                    }
+                    stream.WriteLine("     0 float msgDelay = " + chunk.frames[i].msgDelay);
+                }
+            }
         }
         private static (string,string) ProcessLineWithVar(string line)
         {
             string[] split = line.Trim().Split('=');
             string[] leftPart = split[0].Split(' ');
-            if (!FieldTypePairs.ContainsKey(leftPart[2]))
-                FieldTypePairs.Add(leftPart[2], leftPart[1]);
             return (leftPart[2], split[1]);
         }
     }
@@ -135,20 +171,20 @@ namespace TMFDS_DialogueTranslator
     enum ReadingStage { GameObject, Script, Chunk, Frames, Parts }
     public class UnityFileHeader
     {
-        public readonly int m_GameObject_FileID;
-        public readonly int m_GameObject_PathID;
-        public readonly bool m_GameObject_Enabled;
-        public readonly int m_Script_FileID;
-        public readonly int m_Script_PathID;
-        public readonly string m_Script_Name;
+        public readonly int GameObject_FileID;
+        public readonly int GameObject_PathID;
+        public readonly bool GameObject_Enabled;
+        public readonly int Script_FileID;
+        public readonly int Script_PathID;
+        public readonly string Script_Name;
         public UnityFileHeader(int _gmFile, int _gmPath, bool _gnEnabled, int _sFile, int _sPath, string _sName)
         {
-            m_GameObject_FileID = _gmFile;
-            m_GameObject_PathID = _gmPath;
-            m_GameObject_Enabled = _gnEnabled;
-            m_Script_FileID = _sFile;
-            m_Script_PathID = _sPath;
-            m_Script_Name = _sName;
+            GameObject_FileID = _gmFile;
+            GameObject_PathID = _gmPath;
+            GameObject_Enabled = _gnEnabled;
+            Script_FileID = _sFile;
+            Script_PathID = _sPath;
+            Script_Name = _sName.Trim().Trim('\"');
         }
     }
 }
