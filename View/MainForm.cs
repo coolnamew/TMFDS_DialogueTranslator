@@ -1,3 +1,5 @@
+using TMFDS_DialogueTranslator.Model;
+
 namespace TMFDS_DialogueTranslator
 {
     public partial class MainForm : Form

@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace TMFDS_DialogueTranslator
+namespace TMFDS_DialogueTranslator.Model
 {
     public enum DialogueType
     {

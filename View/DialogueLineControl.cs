@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using TMFDS_DialogueTranslator.Model;
 
 namespace TMFDS_DialogueTranslator
 {

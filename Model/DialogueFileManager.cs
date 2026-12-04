@@ -1,4 +1,4 @@
-﻿namespace TMFDS_DialogueTranslator
+﻿namespace TMFDS_DialogueTranslator.Model
 {
     public static class DialogueFileManager
     {
