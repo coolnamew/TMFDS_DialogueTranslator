@@ -28,13 +28,13 @@ namespace TMFDS_DialogueTranslator.Model
                 return instanse!;
             }
         }
-        public char AcronimA { get; set; } = 'A';
-        public char AcronimB { get; set; } = 'B';
-        public char AcronimC { get; set; } = 'C';
-        public char AcronimD { get; set; } = 'D';
-        public char AcronimL { get; set; } = 'L';
-        public char AcronimP { get; set; } = 'P';
-        public char AcronimQ { get; set; } = 'Q';
+        public string AcronimA { get; set; } = "A";
+        public string AcronimB { get; set; } = "B";
+        public string AcronimC { get; set; } = "C";
+        public string AcronimD { get; set; } = "D";
+        public string AcronimL { get; set; } = "L";
+        public string AcronimP { get; set; } = "P";
+        public string AcronimQ { get; set; } = "Q";
         private Settings() { }
         
     }

@@ -1,4 +1,5 @@
 using TMFDS_DialogueTranslator.Model;
+using TMFDS_DialogueTranslator.View;
 using static System.Windows.Forms.LinkLabel;
 
 namespace TMFDS_DialogueTranslator
@@ -10,7 +11,6 @@ namespace TMFDS_DialogueTranslator
         public MainForm()
         {
             InitializeComponent();
-            gbDialogues.AutoScroll = true;
             CurrentDialogue = DialogueFileManager.ReadDialogueFile();
 
             PutDialogueIntoGUI();
@@ -61,6 +61,12 @@ namespace TMFDS_DialogueTranslator
             {
                 control.Width = gbDialogues.Width;
             }
+        }
+
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            SettingsForm settingsForm = new();
+            settingsForm.ShowDialog();
         }
     }
 
