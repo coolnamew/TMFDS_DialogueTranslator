@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace TMFDS_DialogueTranslator.Model
 {
     public class Settings
     {
-        private static readonly string settingsFileName = "Settings.JSON";
+        private static readonly string settingsFileName = "Settings.json";
         private static Settings? instanse = null;
         public static Settings Instance
         {
@@ -35,7 +36,18 @@ namespace TMFDS_DialogueTranslator.Model
         public string AcronimL { get; set; } = "L";
         public string AcronimP { get; set; } = "P";
         public string AcronimQ { get; set; } = "Q";
+        public string InputFolder { get; set; } = "";
+        public string OutputFolder { get; set; } = "";
+        public void Write()
+        {
+            StreamWriter writer = new(settingsFileName);
+            writer.Write(JsonSerializer.Serialize(Instance));
+            writer.Close();
+        }
+        [JsonConstructor]
         private Settings() { }
+        
+        
         
     }
 }

@@ -1,22 +1,32 @@
 using TMFDS_DialogueTranslator.Model;
 using TMFDS_DialogueTranslator.View;
-using static System.Windows.Forms.LinkLabel;
 
 namespace TMFDS_DialogueTranslator
 {
     public partial class MainForm : Form
     {
         public DialogueChunk? CurrentDialogue = null;
+        public string[] filenames;
         private readonly List<DialogueFrameControl> frameControls = [];
         public MainForm()
         {
             InitializeComponent();
-            CurrentDialogue = DialogueFileManager.ReadDialogueFile();
-
-            PutDialogueIntoGUI();
+            filenames = Directory.GetFiles(Settings.Instance.InputFolder);
+            foreach (string filename in filenames)
+                lbFiles.Items.Add(filename.Split('\\').Last());
         }
         public void PutDialogueIntoGUI()
         {
+            foreach (DialogueFrameControl controlI in frameControls)
+            {
+                foreach (DialogueLineControl controlJ in controlI.lineControls)
+                {
+                    controlJ.Dispose();
+                    controlI.Controls.Remove(controlJ);
+                }
+                controlI.Dispose();
+                Controls.Add(controlI);
+            }
             if (CurrentDialogue == null) { throw new ArgumentNullException(); }
             logNameOriginal.Text = CurrentDialogue.logName;
             int fromTopInPixels = 0;
@@ -37,15 +47,13 @@ namespace TMFDS_DialogueTranslator
             }
         }
 
-        private void openFileDialog_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
-        {
 
-        }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (CurrentDialogue == null) { return; }
             DialogueFileManager.WriteDialogueFile(CurrentDialogue);
+            MessageBox.Show("Saved!");
         }
 
         private void logNameTranslation_TextChanged(object sender, EventArgs e)
@@ -67,6 +75,41 @@ namespace TMFDS_DialogueTranslator
         {
             SettingsForm settingsForm = new();
             settingsForm.ShowDialog();
+        }
+
+        private void lbFiles_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            button1.Enabled = true;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (lbFiles.SelectedIndex == -1) { return; }
+            DialogueFileManager.CurrentFileName = filenames[lbFiles.SelectedIndex];
+            CurrentDialogue = DialogueFileManager.ReadDialogueFile();
+            PutDialogueIntoGUI();
+            button1.Enabled = false;
+            btnSave.Enabled = true;
+        }
+
+        private void btnOpenFolder_Click(object sender, EventArgs e)
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+            {
+                FileName = Settings.Instance.InputFolder,
+                UseShellExecute = true,
+                Verb = "open"
+            });
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+            {
+                FileName = Settings.Instance.OutputFolder,
+                UseShellExecute = true,
+                Verb = "open"
+            });
         }
     }
 

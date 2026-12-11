@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             splitContainer = new SplitContainer();
+            button2 = new Button();
             button1 = new Button();
             lbFiles = new ListBox();
             btnOpenFolder = new Button();
@@ -51,6 +52,7 @@
             // 
             // splitContainer.Panel1
             // 
+            splitContainer.Panel1.Controls.Add(button2);
             splitContainer.Panel1.Controls.Add(button1);
             splitContainer.Panel1.Controls.Add(lbFiles);
             splitContainer.Panel1.Controls.Add(btnOpenFolder);
@@ -66,15 +68,28 @@
             splitContainer.SplitterDistance = 266;
             splitContainer.TabIndex = 0;
             // 
+            // button2
+            // 
+            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            button2.Location = new Point(207, 415);
+            button2.Name = "button2";
+            button2.Size = new Size(56, 23);
+            button2.TabIndex = 5;
+            button2.Text = "Output";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // button1
             // 
-            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button1.Enabled = false;
             button1.Location = new Point(12, 416);
             button1.Name = "button1";
             button1.Size = new Size(88, 23);
             button1.TabIndex = 4;
             button1.Text = "Open file";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // lbFiles
             // 
@@ -84,16 +99,18 @@
             lbFiles.Name = "lbFiles";
             lbFiles.Size = new Size(254, 394);
             lbFiles.TabIndex = 0;
+            lbFiles.SelectedIndexChanged += lbFiles_SelectedIndexChanged;
             // 
             // btnOpenFolder
             // 
             btnOpenFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnOpenFolder.Location = new Point(126, 415);
+            btnOpenFolder.Location = new Point(150, 415);
             btnOpenFolder.Name = "btnOpenFolder";
-            btnOpenFolder.Size = new Size(137, 23);
+            btnOpenFolder.Size = new Size(51, 23);
             btnOpenFolder.TabIndex = 3;
-            btnOpenFolder.Text = "Open folder in explorer";
+            btnOpenFolder.Text = "Input";
             btnOpenFolder.UseVisualStyleBackColor = true;
+            btnOpenFolder.Click += btnOpenFolder_Click;
             // 
             // btnSettings
             // 
@@ -122,6 +139,7 @@
             // btnSave
             // 
             btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSave.Enabled = false;
             btnSave.Location = new Point(443, 415);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(75, 23);
@@ -176,5 +194,6 @@
         private Button btnOpenFolder;
         private Button btnSettings;
         private Button button1;
+        private Button button2;
     }
 }

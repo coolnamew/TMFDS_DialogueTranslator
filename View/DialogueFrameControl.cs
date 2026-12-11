@@ -12,7 +12,7 @@ namespace TMFDS_DialogueTranslator
     public partial class DialogueFrameControl : UserControl
     {
         public DialogueFrame Frame;
-        private readonly List<DialogueLineControl> lineControls = [];
+        public readonly List<DialogueLineControl> lineControls = [];
         public DialogueFrameControl()
         {
             InitializeComponent();

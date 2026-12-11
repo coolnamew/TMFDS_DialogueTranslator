@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             btnClose = new Button();
             label1 = new Label();
             textBox1 = new TextBox();
@@ -50,13 +49,11 @@
             textBox8 = new TextBox();
             label8 = new Label();
             groupBox2 = new GroupBox();
-            button3 = new Button();
-            button2 = new Button();
+            btnOutputFolder = new Button();
+            btnImputFolder = new Button();
             folderBrowserDialog1 = new FolderBrowserDialog();
-            settingsBindingSource = new BindingSource(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)settingsBindingSource).BeginInit();
             SuspendLayout();
             // 
             // btnClose
@@ -68,6 +65,7 @@
             btnClose.TabIndex = 0;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // label1
             // 
@@ -77,15 +75,14 @@
             label1.Size = new Size(36, 15);
             label1.TabIndex = 1;
             label1.Text = "Akers";
-            label1.Click += label1_Click;
             // 
             // textBox1
             // 
-            textBox1.DataBindings.Add(new Binding("DataContext", settingsBindingSource, "AcronimA", true));
             textBox1.Location = new Point(6, 40);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(92, 23);
             textBox1.TabIndex = 2;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // groupBox1
             // 
@@ -116,6 +113,7 @@
             textBox9.Name = "textBox9";
             textBox9.Size = new Size(92, 23);
             textBox9.TabIndex = 15;
+            textBox9.TextChanged += textBox9_TextChanged;
             // 
             // label9
             // 
@@ -132,6 +130,7 @@
             textBox6.Name = "textBox6";
             textBox6.Size = new Size(92, 23);
             textBox6.TabIndex = 13;
+            textBox6.TextChanged += textBox6_TextChanged;
             // 
             // label6
             // 
@@ -144,11 +143,11 @@
             // 
             // textBox2
             // 
-            textBox2.DataBindings.Add(new Binding("Text", settingsBindingSource, "AcronimB", true));
             textBox2.Location = new Point(119, 40);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(92, 23);
             textBox2.TabIndex = 5;
+            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // textBox5
             // 
@@ -156,6 +155,7 @@
             textBox5.Name = "textBox5";
             textBox5.Size = new Size(92, 23);
             textBox5.TabIndex = 11;
+            textBox5.TextChanged += textBox5_TextChanged;
             // 
             // label5
             // 
@@ -181,6 +181,7 @@
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(92, 23);
             textBox3.TabIndex = 7;
+            textBox3.TextChanged += textBox3_TextChanged;
             // 
             // textBox4
             // 
@@ -232,7 +233,6 @@
             textBox8.ReadOnly = true;
             textBox8.Size = new Size(368, 23);
             textBox8.TabIndex = 17;
-            textBox8.TextChanged += textBox8_TextChanged;
             // 
             // label8
             // 
@@ -245,8 +245,8 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(button3);
-            groupBox2.Controls.Add(button2);
+            groupBox2.Controls.Add(btnOutputFolder);
+            groupBox2.Controls.Add(btnImputFolder);
             groupBox2.Controls.Add(textBox7);
             groupBox2.Controls.Add(textBox8);
             groupBox2.Controls.Add(label8);
@@ -258,36 +258,32 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Folders";
             // 
-            // button3
+            // btnOutputFolder
             // 
-            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button3.Location = new Point(380, 82);
-            button3.Name = "button3";
-            button3.Size = new Size(50, 23);
-            button3.TabIndex = 18;
-            button3.Text = "Pick...";
-            button3.UseVisualStyleBackColor = true;
+            btnOutputFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnOutputFolder.Location = new Point(380, 82);
+            btnOutputFolder.Name = "btnOutputFolder";
+            btnOutputFolder.Size = new Size(50, 23);
+            btnOutputFolder.TabIndex = 18;
+            btnOutputFolder.Text = "Pick...";
+            btnOutputFolder.UseVisualStyleBackColor = true;
+            btnOutputFolder.Click += btnOutputFolder_Click;
             // 
-            // button2
+            // btnImputFolder
             // 
-            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button2.Location = new Point(380, 37);
-            button2.Name = "button2";
-            button2.Size = new Size(50, 23);
-            button2.TabIndex = 14;
-            button2.Text = "Pick...";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // settingsBindingSource
-            // 
-            settingsBindingSource.DataSource = typeof(Model.Settings);
+            btnImputFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnImputFolder.Location = new Point(380, 37);
+            btnImputFolder.Name = "btnImputFolder";
+            btnImputFolder.Size = new Size(50, 23);
+            btnImputFolder.TabIndex = 14;
+            btnImputFolder.Text = "Pick...";
+            btnImputFolder.UseVisualStyleBackColor = true;
+            btnImputFolder.Click += btnImputFolder_Click;
             // 
             // SettingsForm
             // 
-            AcceptButton = btnClose;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            CancelButton = btnClose;
             ClientSize = new Size(460, 306);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
@@ -299,11 +295,11 @@
             Name = "SettingsForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Settings";
+            FormClosing += SettingsForm_FormClosing;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)settingsBindingSource).EndInit();
             ResumeLayout(false);
         }
 
@@ -328,11 +324,10 @@
         private TextBox textBox8;
         private Label label8;
         private GroupBox groupBox2;
-        private Button button3;
-        private Button button2;
+        private Button btnOutputFolder;
+        private Button btnImputFolder;
         private FolderBrowserDialog folderBrowserDialog1;
         private TextBox textBox9;
         private Label label9;
-        private BindingSource settingsBindingSource;
     }
 }

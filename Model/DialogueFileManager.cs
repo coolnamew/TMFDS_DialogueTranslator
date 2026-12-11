@@ -115,7 +115,9 @@
         }
         public static void WriteDialogueFile(DialogueChunk chunk)
         {
-            using (StreamWriter stream = new("written_" + CurrentFileName))
+            string filePath = Path.Combine(Settings.Instance.OutputFolder, 
+                CurrentFileName.Split('\\').Last());
+            using (StreamWriter stream = new(filePath))
             {
                 stream.WriteLine("0 MonoBehaviour Base");
                 stream.WriteLine(" 0 PPtr<GameObject> m_GameObject");
@@ -142,11 +144,11 @@
                 {
                     stream.WriteLine($"   [{i}]");
                     stream.WriteLine("    0 DialogueFrame data");
-                    stream.WriteLine("     0 int speaker = " + (int) chunk.frames[i].speaker);
+                    stream.WriteLine("     0 int speaker = " + (int)chunk.frames[i].speaker);
                     stream.WriteLine("     0 DialoguePart dialogueParts");
                     stream.WriteLine($"      1 Array Array ({chunk.frames[i].dialogueParts.Length} items)");
                     stream.WriteLine("       0 int size = " + chunk.frames[i].dialogueParts.Length);
-                    for( int j = 0; j < chunk.frames[i].dialogueParts.Length; j++)
+                    for (int j = 0; j < chunk.frames[i].dialogueParts.Length; j++)
                     {
                         DialoguePart part = chunk.frames[i].dialogueParts[j];
                         stream.WriteLine($"       [{j}]");
