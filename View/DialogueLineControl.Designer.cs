@@ -51,13 +51,12 @@
             lineTranslation.PlaceholderText = "Translated line...";
             lineTranslation.Size = new Size(262, 29);
             lineTranslation.TabIndex = 1;
+            lineTranslation.TextChanged += lineTranslation_TextChanged;
             // 
             // DialogueLineControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Controls.Add(lineTranslation);
             Controls.Add(lineOriginal);
             Name = "DialogueLineControl";

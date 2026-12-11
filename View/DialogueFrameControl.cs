@@ -12,6 +12,7 @@ namespace TMFDS_DialogueTranslator
     public partial class DialogueFrameControl : UserControl
     {
         public DialogueFrame Frame;
+        private readonly List<DialogueLineControl> lineControls = [];
         public DialogueFrameControl()
         {
             InitializeComponent();
@@ -20,33 +21,41 @@ namespace TMFDS_DialogueTranslator
         {
             InitializeComponent();
             Frame = frame;
-            speakerName.Text = SpeakerEnumToSpeakerName(Frame.speaker);
+            
+            speakerName.Text = "~~~ " + SpeakerEnumToSpeakerName(Frame.speaker) + " ~~~";
+            int fromTopInPixels = 20;
             foreach (DialoguePart part in Frame.dialogueParts)
             {
-                DialogueLineControl dlc = new(part);
-                this.groupBox.Controls.Add(dlc);
+                lineControls.Add(new(part));
             }
+            foreach (var control in lineControls)
+            {
+                this.Controls.Add(control);
+                control.Top = fromTopInPixels;
+                fromTopInPixels += control.Height + 5;
+            }
+            Height = fromTopInPixels + 20;
         }
         public static string SpeakerEnumToSpeakerName(Speaker speaker)
         {
-            switch (speaker)
+            return speaker switch
             {
-                case Speaker.Alan:
-                    return "Akers";
-                case Speaker.BScientist:
-                    return "Bautista";
-                case Speaker.Carrie:
-                    return "Collins";
-                case Speaker.Doppler:
-                    return "Doppler";
-                case Speaker.AutoLog:
-                    return "AutoLog";
-                case Speaker.Pilot:
-                    return "Pilot";
-                case Speaker.Qopilot:
-                    return "Qopilot";
-                default:
-                    return "Error";
+                Speaker.Alan => "Akers",
+                Speaker.BScientist => "Bautista",
+                Speaker.Carrie => "Collins",
+                Speaker.Doppler => "Doppler",
+                Speaker.AutoLog => "AutoLog",
+                Speaker.Pilot => "Pilot",
+                Speaker.Qopilot => "Qopilot",
+                _ => "Error",
+            };
+        }
+
+        private void DialogueFrameControl_Resize(object sender, EventArgs e)
+        {
+            foreach (var control in lineControls)
+            {
+                control.Width = Width;
             }
         }
     }

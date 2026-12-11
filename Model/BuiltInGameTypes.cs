@@ -51,7 +51,7 @@ namespace TMFDS_DialogueTranslator.Model
         /// </summary>
         public readonly bool isHint;
         /// <summary>
-        /// All dialogue in one string
+        /// Entire dialogue in one string
         /// </summary>
         public string raw 
         { 
@@ -129,7 +129,7 @@ namespace TMFDS_DialogueTranslator.Model
     /// <summary>
     /// All of the lines one speaker says, without interuptions by other speakers
     /// </summary>
-    public struct DialogueFrame
+    public class DialogueFrame
     {
         /// <summary>
         /// Speaker
@@ -166,7 +166,7 @@ namespace TMFDS_DialogueTranslator.Model
     /// <summary>
     /// One line of dialogue, that game shows in the dialogue box
     /// </summary>
-    public struct DialoguePart
+    public class DialoguePart
     {
         /// <summary>
         /// Text of line

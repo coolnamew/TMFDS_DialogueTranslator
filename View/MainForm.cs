@@ -1,36 +1,66 @@
 using TMFDS_DialogueTranslator.Model;
+using static System.Windows.Forms.LinkLabel;
 
 namespace TMFDS_DialogueTranslator
 {
     public partial class MainForm : Form
     {
         public DialogueChunk? CurrentDialogue = null;
+        private readonly List<DialogueFrameControl> frameControls = [];
         public MainForm()
         {
             InitializeComponent();
+            gbDialogues.AutoScroll = true;
             CurrentDialogue = DialogueFileManager.ReadDialogueFile();
-            DialogueFileManager.WriteDialogueFile(CurrentDialogue);
+
             PutDialogueIntoGUI();
         }
         public void PutDialogueIntoGUI()
         {
             if (CurrentDialogue == null) { throw new ArgumentNullException(); }
             logNameOriginal.Text = CurrentDialogue.logName;
-            List<DialogueFrameControl> list = [];
+            int fromTopInPixels = 0;
             foreach (DialogueFrame frame in CurrentDialogue.frames)
             {
-                list.Add(new(frame));
+                frameControls.Add(new(frame));
             }
-            foreach (DialogueFrameControl frame in list)
+            foreach (var control in frameControls)
             {
-                this.gbDialogues.Controls.Add(frame);
-                
+                this.gbDialogues.Controls.Add(control);
+                control.Top = fromTopInPixels;
+                fromTopInPixels += control.Height + 50;
+            }
+            //gbDialogues.Height = fromTopInPixels;
+            foreach (var control in frameControls)
+            {
+                control.Width = gbDialogues.Width;
             }
         }
 
         private void openFileDialog_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
         {
 
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (CurrentDialogue == null) { return; }
+            DialogueFileManager.WriteDialogueFile(CurrentDialogue);
+        }
+
+        private void logNameTranslation_TextChanged(object sender, EventArgs e)
+        {
+            if (CurrentDialogue == null) { return; }
+            if (String.IsNullOrWhiteSpace(logNameTranslation.Text)) { return; }
+            CurrentDialogue.logName = logNameTranslation.Text;
+        }
+
+        private void groupBox1_Resize(object sender, EventArgs e)
+        {
+            foreach (var control in frameControls)
+            {
+                control.Width = gbDialogues.Width;
+            }
         }
     }
 

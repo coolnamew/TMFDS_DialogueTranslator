@@ -11,7 +11,7 @@ namespace TMFDS_DialogueTranslator
 {
     public partial class DialogueLineControl : UserControl
     {
-        DialoguePart Part;
+        private readonly DialoguePart Part;
         public DialogueLineControl()
         {
             InitializeComponent();
@@ -21,6 +21,12 @@ namespace TMFDS_DialogueTranslator
             InitializeComponent();
             Part = part;
             lineOriginal.Text = part.txt;
+        }
+
+        private void lineTranslation_TextChanged(object sender, EventArgs e)
+        {
+            if (String.IsNullOrWhiteSpace(lineTranslation.Text)) { return; }
+            Part.txt = lineTranslation.Text;
         }
     }
 }

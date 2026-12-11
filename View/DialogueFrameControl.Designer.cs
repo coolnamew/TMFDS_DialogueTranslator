@@ -28,20 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            groupBox = new GroupBox();
             speakerName = new Label();
             SuspendLayout();
-            // 
-            // groupBox
-            // 
-            groupBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            groupBox.AutoSize = true;
-            groupBox.Location = new Point(0, 17);
-            groupBox.Name = "groupBox";
-            groupBox.Size = new Size(218, 123);
-            groupBox.TabIndex = 1;
-            groupBox.TabStop = false;
-            groupBox.Text = "groupBox1";
             // 
             // speakerName
             // 
@@ -56,19 +44,15 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Controls.Add(speakerName);
-            Controls.Add(groupBox);
             Name = "DialogueFrameControl";
-            Size = new Size(218, 140);
+            Size = new Size(218, 50);
+            Resize += DialogueFrameControl_Resize;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private GroupBox groupBox;
         private Label speakerName;
     }
 }
