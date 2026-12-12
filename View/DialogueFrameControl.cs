@@ -21,9 +21,9 @@ namespace TMFDS_DialogueTranslator
         {
             InitializeComponent();
             Frame = frame;
-            
+
             speakerName.Text = "~~~ " + SpeakerEnumToSpeakerName(Frame.speaker) + " ~~~";
-            int fromTopInPixels = 20;
+            int fromTopInPixels = 30;
             foreach (DialoguePart part in Frame.dialogueParts)
             {
                 lineControls.Add(new(part));
@@ -57,6 +57,11 @@ namespace TMFDS_DialogueTranslator
             {
                 control.Width = Width;
             }
+        }
+
+        private void btnCopy_Click(object sender, EventArgs e)
+        {
+            Clipboard.SetText(Frame.GetMergedDialogueString());
         }
     }
 }

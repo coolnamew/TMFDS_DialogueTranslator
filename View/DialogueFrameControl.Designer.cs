@@ -29,21 +29,33 @@
         private void InitializeComponent()
         {
             speakerName = new Label();
+            btnCopy = new Button();
             SuspendLayout();
             // 
             // speakerName
             // 
             speakerName.AutoSize = true;
-            speakerName.Location = new Point(6, 0);
+            speakerName.Location = new Point(3, 7);
             speakerName.Name = "speakerName";
             speakerName.Size = new Size(38, 15);
             speakerName.TabIndex = 2;
             speakerName.Text = "label1";
             // 
+            // btnCopy
+            // 
+            btnCopy.Location = new Point(168, 3);
+            btnCopy.Name = "btnCopy";
+            btnCopy.Size = new Size(47, 23);
+            btnCopy.TabIndex = 3;
+            btnCopy.Text = "Copy";
+            btnCopy.UseVisualStyleBackColor = true;
+            btnCopy.Click += btnCopy_Click;
+            // 
             // DialogueFrameControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnCopy);
             Controls.Add(speakerName);
             Name = "DialogueFrameControl";
             Size = new Size(218, 50);
@@ -54,5 +66,6 @@
 
         #endregion
         private Label speakerName;
+        private Button btnCopy;
     }
 }

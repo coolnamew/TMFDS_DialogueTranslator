@@ -5,6 +5,19 @@ namespace TMFDS_DialogueTranslator
 {
     public partial class MainForm : Form
     {
+        //private bool _dialogueChanged = false;
+        //public bool DialogueChanged
+        //{
+        //    get => _dialogueChanged;
+        //    private set
+        //    {
+        //        if (value == false)
+        //            btnSave.ForeColor = Color.Red;
+        //        else
+        //            btnSave.ForeColor = Color.Black;
+        //        _dialogueChanged = value;
+        //    }
+        //}
         public DialogueChunk? CurrentDialogue = null;
         public string[] filenames;
         private readonly List<DialogueFrameControl> frameControls = [];

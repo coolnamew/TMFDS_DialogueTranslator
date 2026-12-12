@@ -52,6 +52,9 @@
             btnOutputFolder = new Button();
             btnImputFolder = new Button();
             folderBrowserDialog1 = new FolderBrowserDialog();
+            label10 = new Label();
+            radioButton1 = new RadioButton();
+            radioButton2 = new RadioButton();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -280,11 +283,48 @@
             btnImputFolder.UseVisualStyleBackColor = true;
             btnImputFolder.Click += btnImputFolder_Click;
             // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(12, 275);
+            label10.Name = "label10";
+            label10.Size = new Size(44, 15);
+            label10.TabIndex = 5;
+            label10.Text = "label10";
+            label10.Visible = false;
+            // 
+            // radioButton1
+            // 
+            radioButton1.AutoSize = true;
+            radioButton1.Location = new Point(66, 273);
+            radioButton1.Name = "radioButton1";
+            radioButton1.Size = new Size(94, 19);
+            radioButton1.TabIndex = 6;
+            radioButton1.TabStop = true;
+            radioButton1.Text = "radioButton1";
+            radioButton1.UseVisualStyleBackColor = true;
+            radioButton1.Visible = false;
+            // 
+            // radioButton2
+            // 
+            radioButton2.AutoSize = true;
+            radioButton2.Location = new Point(166, 273);
+            radioButton2.Name = "radioButton2";
+            radioButton2.Size = new Size(94, 19);
+            radioButton2.TabIndex = 7;
+            radioButton2.TabStop = true;
+            radioButton2.Text = "radioButton2";
+            radioButton2.UseVisualStyleBackColor = true;
+            radioButton2.Visible = false;
+            // 
             // SettingsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(460, 306);
+            Controls.Add(radioButton2);
+            Controls.Add(radioButton1);
+            Controls.Add(label10);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(btnClose);
@@ -301,6 +341,7 @@
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -329,5 +370,8 @@
         private FolderBrowserDialog folderBrowserDialog1;
         private TextBox textBox9;
         private Label label9;
+        private Label label10;
+        private RadioButton radioButton1;
+        private RadioButton radioButton2;
     }
 }
