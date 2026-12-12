@@ -30,16 +30,18 @@
         {
             speakerName = new Label();
             btnCopy = new Button();
+            btnAdd = new Button();
+            btnRemove = new Button();
             SuspendLayout();
             // 
             // speakerName
             // 
-            speakerName.AutoSize = true;
             speakerName.Location = new Point(3, 7);
             speakerName.Name = "speakerName";
-            speakerName.Size = new Size(38, 15);
+            speakerName.Size = new Size(159, 15);
             speakerName.TabIndex = 2;
             speakerName.Text = "label1";
+            speakerName.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // btnCopy
             // 
@@ -51,21 +53,44 @@
             btnCopy.UseVisualStyleBackColor = true;
             btnCopy.Click += btnCopy_Click;
             // 
+            // btnAdd
+            // 
+            btnAdd.Location = new Point(221, 3);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(32, 23);
+            btnAdd.TabIndex = 4;
+            btnAdd.Text = "+";
+            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
+            // 
+            // btnRemove
+            // 
+            btnRemove.Location = new Point(259, 3);
+            btnRemove.Name = "btnRemove";
+            btnRemove.Size = new Size(32, 23);
+            btnRemove.TabIndex = 5;
+            btnRemove.Text = "-";
+            btnRemove.UseVisualStyleBackColor = true;
+            btnRemove.Click += btnRemove_Click;
+            // 
             // DialogueFrameControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnRemove);
+            Controls.Add(btnAdd);
             Controls.Add(btnCopy);
             Controls.Add(speakerName);
             Name = "DialogueFrameControl";
-            Size = new Size(218, 50);
+            Size = new Size(313, 55);
             Resize += DialogueFrameControl_Resize;
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
         private Label speakerName;
         private Button btnCopy;
+        private Button btnAdd;
+        private Button btnRemove;
     }
 }

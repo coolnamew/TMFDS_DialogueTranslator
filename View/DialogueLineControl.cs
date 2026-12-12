@@ -44,16 +44,33 @@ namespace TMFDS_DialogueTranslator
                     num2++;
                 }
                 animation = str.Substring(num, num2);
-                str = str.Replace(animation,"%%");
+                str = str.Replace(animation, "%%");
             }
             lineOriginal.Text = str;
+            upDownCharDelay.Text = part.charDelay.ToString();
+            upDownMsgDelay.Text = part.msgDelay.ToString();
+            checkClearPrev.Checked = part.clearPrev;
         }
 
         private void lineTranslation_TextChanged(object sender, EventArgs e)
         {
             if (String.IsNullOrWhiteSpace(lineTranslation.Text)) { return; }
-            Part.txt = lineTranslation.Text.Replace("%%",animation);
+            Part.txt = lineTranslation.Text.Replace("%%", animation);
         }
-        
+
+        private void upDownMsgDelay_SelectedItemChanged(object sender, EventArgs e)
+        {
+            Part.msgDelay = Convert.ToDouble(upDownMsgDelay.Text);
+        }
+
+        private void upDownCharDelay_SelectedItemChanged(object sender, EventArgs e)
+        {
+            Part.charDelay = Convert.ToDouble(upDownCharDelay.Text);
+        }
+
+        private void checkClearPrev_CheckedChanged(object sender, EventArgs e)
+        {
+            Part.clearPrev = checkClearPrev.Checked;
+        }
     }
 }

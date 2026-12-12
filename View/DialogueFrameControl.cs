@@ -63,5 +63,15 @@ namespace TMFDS_DialogueTranslator
         {
             Clipboard.SetText(Frame.GetMergedDialogueString());
         }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Are you sure?","Deletion",buttons: MessageBoxButtons.OKCancel);
+        }
     }
 }

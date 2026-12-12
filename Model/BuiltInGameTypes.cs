@@ -175,15 +175,15 @@ namespace TMFDS_DialogueTranslator.Model
         /// <summary>
         /// Speed with which game draws this line
         /// </summary>
-        public readonly double charDelay;
+        public double charDelay;
         /// <summary>
         /// Should game clear previous line before drawing this one
         /// </summary>
-        public readonly bool clearPrev;
+        public bool clearPrev;
         /// <summary>
         /// Time after this line before the next line
         /// </summary>
-        public readonly double msgDelay;
+        public double msgDelay;
         public DialoguePart(string _txt, double _charDelay, bool _clearPrev, double _msgDelay)
         {
             txt = _txt.Trim().Trim('\"');

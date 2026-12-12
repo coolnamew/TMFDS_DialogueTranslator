@@ -32,38 +32,70 @@ namespace TMFDS_DialogueTranslator
         {
             lineOriginal = new CustomTextBox();
             lineTranslation = new CustomTextBox();
+            checkClearPrev = new CheckBox();
+            upDownCharDelay = new DomainUpDown();
+            upDownMsgDelay = new DomainUpDown();
             SuspendLayout();
             // 
             // lineOriginal
             // 
             lineOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lineOriginal.Location = new Point(3, 3);
+            lineOriginal.Location = new Point(3, 32);
             lineOriginal.Multiline = true;
             lineOriginal.Name = "lineOriginal";
             lineOriginal.ReadOnly = true;
-            lineOriginal.Size = new Size(262, 22);
+            lineOriginal.Size = new Size(431, 22);
             lineOriginal.TabIndex = 0;
             // 
             // lineTranslation
             // 
             lineTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lineTranslation.Location = new Point(3, 31);
+            lineTranslation.Location = new Point(3, 60);
             lineTranslation.Multiline = true;
             lineTranslation.Name = "lineTranslation";
             lineTranslation.PlaceholderText = "Translated line...";
-            lineTranslation.Size = new Size(262, 29);
+            lineTranslation.Size = new Size(431, 29);
             lineTranslation.TabIndex = 1;
             lineTranslation.TextChanged += lineTranslation_TextChanged;
-            
+            // 
+            // checkClearPrev
+            // 
+            checkClearPrev.AutoSize = true;
+            checkClearPrev.Location = new Point(352, 4);
+            checkClearPrev.Name = "checkClearPrev";
+            checkClearPrev.Size = new Size(79, 19);
+            checkClearPrev.TabIndex = 2;
+            checkClearPrev.Text = "Clear prev";
+            checkClearPrev.UseVisualStyleBackColor = true;
+            checkClearPrev.CheckedChanged += checkClearPrev_CheckedChanged;
+            // 
+            // upDownCharDelay
+            // 
+            upDownCharDelay.Location = new Point(173, 3);
+            upDownCharDelay.Name = "upDownCharDelay";
+            upDownCharDelay.Size = new Size(173, 23);
+            upDownCharDelay.TabIndex = 3;
+            upDownCharDelay.SelectedItemChanged += upDownCharDelay_SelectedItemChanged;
+            // 
+            // upDownMsgDelay
+            // 
+            upDownMsgDelay.Location = new Point(3, 3);
+            upDownMsgDelay.Name = "upDownMsgDelay";
+            upDownMsgDelay.Size = new Size(164, 23);
+            upDownMsgDelay.TabIndex = 4;
+            upDownMsgDelay.SelectedItemChanged += upDownMsgDelay_SelectedItemChanged;
             // 
             // DialogueLineControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(upDownMsgDelay);
+            Controls.Add(upDownCharDelay);
+            Controls.Add(checkClearPrev);
             Controls.Add(lineTranslation);
             Controls.Add(lineOriginal);
             Name = "DialogueLineControl";
-            Size = new Size(268, 66);
+            Size = new Size(437, 107);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -72,5 +104,8 @@ namespace TMFDS_DialogueTranslator
 
         private CustomTextBox lineOriginal;
         private CustomTextBox lineTranslation;
+        private CheckBox checkClearPrev;
+        private DomainUpDown upDownCharDelay;
+        private DomainUpDown upDownMsgDelay;
     }
 }
