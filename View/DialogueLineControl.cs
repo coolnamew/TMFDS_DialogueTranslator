@@ -13,26 +13,46 @@ namespace TMFDS_DialogueTranslator
     public partial class DialogueLineControl : UserControl
     {
         private readonly DialoguePart Part;
-        private readonly FlowLayoutPanel gbDialogues;
+        private string animation;
         public DialogueLineControl()
         {
             InitializeComponent();
-            var mainForm = Parent?.Parent as MainForm;
-            gbDialogues = mainForm?.Controls.Find("gbDialogues", false)[0] as FlowLayoutPanel;
         }
         public DialogueLineControl(DialoguePart part)
         {
             InitializeComponent();
-            var mainForm = Parent?.Parent as MainForm;
-            gbDialogues = mainForm?.Controls.Find("gbDialogues", false)[0] as FlowLayoutPanel;
             Part = part;
-            lineOriginal.Text = part.txt;
+            if (part.txt.Count(c => c == '$') > 1)
+            {
+                lineOriginal.Text = part.txt;
+                return;
+            }
+            string str = part.txt;
+            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
+            {
+                int num2 = 6;
+                while (num + num2 >= str.Length)
+                {
+                    num2--;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                animation = str.Substring(num, num2);
+                str = str.Replace(animation,"%%");
+            }
+            lineOriginal.Text = str;
         }
 
         private void lineTranslation_TextChanged(object sender, EventArgs e)
         {
             if (String.IsNullOrWhiteSpace(lineTranslation.Text)) { return; }
-            Part.txt = lineTranslation.Text;
+            Part.txt = lineTranslation.Text.Replace("%%",animation);
         }
         
     }
