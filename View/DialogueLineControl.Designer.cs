@@ -41,10 +41,11 @@ namespace TMFDS_DialogueTranslator
             // 
             lineOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lineOriginal.Location = new Point(3, 32);
+            lineOriginal.Margin = new Padding(3, 3, 8, 3);
             lineOriginal.Multiline = true;
             lineOriginal.Name = "lineOriginal";
             lineOriginal.ReadOnly = true;
-            lineOriginal.Size = new Size(431, 22);
+            lineOriginal.Size = new Size(428, 22);
             lineOriginal.TabIndex = 0;
             // 
             // lineTranslation
@@ -54,7 +55,7 @@ namespace TMFDS_DialogueTranslator
             lineTranslation.Multiline = true;
             lineTranslation.Name = "lineTranslation";
             lineTranslation.PlaceholderText = "Translated line...";
-            lineTranslation.Size = new Size(431, 29);
+            lineTranslation.Size = new Size(428, 29);
             lineTranslation.TabIndex = 1;
             lineTranslation.TextChanged += lineTranslation_TextChanged;
             // 

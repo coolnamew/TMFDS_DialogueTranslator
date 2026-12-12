@@ -65,7 +65,7 @@
                 );
                 values.Clear();
                 Speaker speaker = Speaker.Qopilot;
-                DialoguePart[]? parts = null;
+                List<DialoguePart>? parts = null;
                 int partsAdded = 0;
                 int framesAdded = 0;
                 while ((line = reader.ReadLine()) != null)
@@ -76,7 +76,7 @@
                     {
                         currentStage = ReadingStage.Parts;
                         speaker = (Speaker) Convert.ToInt32(values["speaker"]);
-                        parts = new DialoguePart[Convert.ToInt32(value)];
+                        parts = new(Convert.ToInt32(value));
                         partsAdded = 0;
                         values.Clear();
                         continue;
@@ -88,12 +88,12 @@
                     }
                     if (values.Count > 0)
                     {
-                        parts![partsAdded] = new DialoguePart(
+                        parts!.Add( new DialoguePart(
                             values["txt"],
                             Convert.ToDouble(values["charDelay"]),
                             StringToBool(values["clearPrev"]),
                             Convert.ToDouble(value)
-                        );
+                        ));
                         partsAdded++;
                         values.Clear();
                         continue;
@@ -102,7 +102,7 @@
                     chunk.frames[framesAdded] = new DialogueFrame(
                         speaker, 
                         Convert.ToDouble(value), 
-                        (DialoguePart[]) parts!.Clone()
+                        parts!
                     );
                     framesAdded++;
                     values.Clear();
@@ -117,6 +117,7 @@
         {
             string filePath = Path.Combine(Settings.Instance.OutputFolder, 
                 CurrentFileName.Split('\\').Last());
+            
             using (StreamWriter stream = new(filePath))
             {
                 stream.WriteLine("0 MonoBehaviour Base");
@@ -142,13 +143,14 @@
                 stream.WriteLine("   0 int size = " + chunk.frames.Length);
                 for (int i = 0; i < chunk.frames.Length; i++)
                 {
+                    int partsCount = chunk.frames[i].dialogueParts.Count;
                     stream.WriteLine($"   [{i}]");
                     stream.WriteLine("    0 DialogueFrame data");
                     stream.WriteLine("     0 int speaker = " + (int)chunk.frames[i].speaker);
                     stream.WriteLine("     0 DialoguePart dialogueParts");
-                    stream.WriteLine($"      1 Array Array ({chunk.frames[i].dialogueParts.Length} items)");
-                    stream.WriteLine("       0 int size = " + chunk.frames[i].dialogueParts.Length);
-                    for (int j = 0; j < chunk.frames[i].dialogueParts.Length; j++)
+                    stream.WriteLine($"      1 Array Array ({partsCount} items)");
+                    stream.WriteLine("       0 int size = " + partsCount);
+                    for (int j = 0; j < partsCount; j++)
                     {
                         DialoguePart part = chunk.frames[i].dialogueParts[j];
                         stream.WriteLine($"       [{j}]");

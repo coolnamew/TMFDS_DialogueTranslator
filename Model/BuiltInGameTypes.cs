@@ -138,12 +138,12 @@ namespace TMFDS_DialogueTranslator.Model
         /// <summary>
         /// Lines of dialogue
         /// </summary>
-        public readonly DialoguePart[] dialogueParts;
+        public List<DialoguePart> dialogueParts;
         /// <summary>
         /// Delay of lines
         /// </summary>
         public readonly double msgDelay;
-        public DialogueFrame(Speaker _speaker, double _msgDelay, DialoguePart[] parts)
+        public DialogueFrame(Speaker _speaker, double _msgDelay, List<DialoguePart> parts)
         {
             speaker = _speaker;
             msgDelay = _msgDelay;
@@ -152,7 +152,7 @@ namespace TMFDS_DialogueTranslator.Model
         public string GetMergedDialogueString()
         {
             StringBuilder stringBuilder = new ();
-            for (int i = 0; i < dialogueParts.Length; i++)
+            for (int i = 0; i < dialogueParts.Count; i++)
             {
                 if (i != 0 && dialogueParts[i].clearPrev && dialogueParts[i - 1].txt[0] != ' ')
                 {
@@ -190,6 +190,13 @@ namespace TMFDS_DialogueTranslator.Model
             charDelay = _charDelay;
             clearPrev = _clearPrev;
             msgDelay = _msgDelay;
+        }
+        public DialoguePart()
+        {
+            txt = "";
+            charDelay = 0.0;
+            clearPrev= false;
+            msgDelay= 0.0;
         }
     }
 }

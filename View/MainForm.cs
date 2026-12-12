@@ -45,7 +45,7 @@ namespace TMFDS_DialogueTranslator
             int fromTopInPixels = 0;
             foreach (DialogueFrame frame in CurrentDialogue.frames)
             {
-                frameControls.Add(new(frame));
+                frameControls.Add(new(frame,this));
             }
             foreach (var control in frameControls)
             {

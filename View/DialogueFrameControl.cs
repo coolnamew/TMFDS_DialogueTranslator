@@ -13,13 +13,15 @@ namespace TMFDS_DialogueTranslator
     {
         public DialogueFrame Frame;
         public readonly List<DialogueLineControl> lineControls = [];
+        public MainForm MainForm;
         public DialogueFrameControl()
         {
             InitializeComponent();
         }
-        public DialogueFrameControl(DialogueFrame frame)
+        public DialogueFrameControl(DialogueFrame frame,MainForm form)
         {
             InitializeComponent();
+            MainForm = form;
             Frame = frame;
 
             speakerName.Text = "~~~ " + SpeakerEnumToSpeakerName(Frame.speaker) + " ~~~";
@@ -66,12 +68,19 @@ namespace TMFDS_DialogueTranslator
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-
+            Frame.dialogueParts.Add(new DialoguePart());
+            MainForm.PutDialogueIntoGUI();
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Are you sure?","Deletion",buttons: MessageBoxButtons.OKCancel);
+            DialogResult result = MessageBox.Show("Are you sure?","Deletion", 
+                buttons: MessageBoxButtons.OKCancel);
+            if (result == DialogResult.OK)
+            {
+                Frame.dialogueParts.RemoveAt(Frame.dialogueParts.Count - 1);
+                MainForm.PutDialogueIntoGUI();
+            }
         }
     }
 }
