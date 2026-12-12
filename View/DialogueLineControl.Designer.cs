@@ -1,4 +1,6 @@
-﻿namespace TMFDS_DialogueTranslator
+﻿using TMFDS_DialogueTranslator.View;
+
+namespace TMFDS_DialogueTranslator
 {
     partial class DialogueLineControl
     {
@@ -28,8 +30,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lineOriginal = new TextBox();
-            lineTranslation = new TextBox();
+            lineOriginal = new CustomTextBox();
+            lineTranslation = new CustomTextBox();
             SuspendLayout();
             // 
             // lineOriginal
@@ -52,6 +54,7 @@
             lineTranslation.Size = new Size(262, 29);
             lineTranslation.TabIndex = 1;
             lineTranslation.TextChanged += lineTranslation_TextChanged;
+            
             // 
             // DialogueLineControl
             // 
@@ -60,14 +63,14 @@
             Controls.Add(lineTranslation);
             Controls.Add(lineOriginal);
             Name = "DialogueLineControl";
-            Size = new Size(268, 63);
+            Size = new Size(268, 66);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private TextBox lineOriginal;
-        private TextBox lineTranslation;
+        private CustomTextBox lineOriginal;
+        private CustomTextBox lineTranslation;
     }
 }

@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             splitContainer = new SplitContainer();
-            button2 = new Button();
-            button1 = new Button();
+            btnOutputFolder = new Button();
+            btnOpenFile = new Button();
             lbFiles = new ListBox();
-            btnOpenFolder = new Button();
+            btnInputFolder = new Button();
             btnSettings = new Button();
             gbDialogues = new FlowLayoutPanel();
             btnSave = new Button();
@@ -52,10 +52,10 @@
             // 
             // splitContainer.Panel1
             // 
-            splitContainer.Panel1.Controls.Add(button2);
-            splitContainer.Panel1.Controls.Add(button1);
+            splitContainer.Panel1.Controls.Add(btnOutputFolder);
+            splitContainer.Panel1.Controls.Add(btnOpenFile);
             splitContainer.Panel1.Controls.Add(lbFiles);
-            splitContainer.Panel1.Controls.Add(btnOpenFolder);
+            splitContainer.Panel1.Controls.Add(btnInputFolder);
             // 
             // splitContainer.Panel2
             // 
@@ -68,28 +68,28 @@
             splitContainer.SplitterDistance = 266;
             splitContainer.TabIndex = 0;
             // 
-            // button2
+            // btnOutputFolder
             // 
-            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button2.Location = new Point(207, 415);
-            button2.Name = "button2";
-            button2.Size = new Size(56, 23);
-            button2.TabIndex = 5;
-            button2.Text = "Output";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            btnOutputFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnOutputFolder.Location = new Point(207, 415);
+            btnOutputFolder.Name = "btnOutputFolder";
+            btnOutputFolder.Size = new Size(56, 23);
+            btnOutputFolder.TabIndex = 5;
+            btnOutputFolder.Text = "Output";
+            btnOutputFolder.UseVisualStyleBackColor = true;
+            btnOutputFolder.Click += btnOutputFolder_Click;
             // 
-            // button1
+            // btnOpenFile
             // 
-            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            button1.Enabled = false;
-            button1.Location = new Point(12, 416);
-            button1.Name = "button1";
-            button1.Size = new Size(88, 23);
-            button1.TabIndex = 4;
-            button1.Text = "Open file";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            btnOpenFile.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnOpenFile.Enabled = false;
+            btnOpenFile.Location = new Point(12, 416);
+            btnOpenFile.Name = "btnOpenFile";
+            btnOpenFile.Size = new Size(88, 23);
+            btnOpenFile.TabIndex = 4;
+            btnOpenFile.Text = "Open file";
+            btnOpenFile.UseVisualStyleBackColor = true;
+            btnOpenFile.Click += btnOpenFile_Click;
             // 
             // lbFiles
             // 
@@ -101,16 +101,16 @@
             lbFiles.TabIndex = 0;
             lbFiles.SelectedIndexChanged += lbFiles_SelectedIndexChanged;
             // 
-            // btnOpenFolder
+            // btnInputFolder
             // 
-            btnOpenFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnOpenFolder.Location = new Point(150, 415);
-            btnOpenFolder.Name = "btnOpenFolder";
-            btnOpenFolder.Size = new Size(51, 23);
-            btnOpenFolder.TabIndex = 3;
-            btnOpenFolder.Text = "Input";
-            btnOpenFolder.UseVisualStyleBackColor = true;
-            btnOpenFolder.Click += btnOpenFolder_Click;
+            btnInputFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnInputFolder.Location = new Point(150, 415);
+            btnInputFolder.Name = "btnInputFolder";
+            btnInputFolder.Size = new Size(51, 23);
+            btnInputFolder.TabIndex = 3;
+            btnInputFolder.Text = "Input";
+            btnInputFolder.UseVisualStyleBackColor = true;
+            btnInputFolder.Click += btnInputFolder_Click;
             // 
             // btnSettings
             // 
@@ -134,7 +134,7 @@
             gbDialogues.Size = new Size(503, 336);
             gbDialogues.TabIndex = 1;
             gbDialogues.WrapContents = false;
-            gbDialogues.Resize += groupBox1_Resize;
+            gbDialogues.Resize += gbDialogues_Resize;
             // 
             // btnSave
             // 
@@ -175,6 +175,7 @@
             Controls.Add(splitContainer);
             Name = "MainForm";
             Text = "The Message From Deep Space Dialogue Translator";
+            WindowState = FormWindowState.Maximized;
             splitContainer.Panel1.ResumeLayout(false);
             splitContainer.Panel2.ResumeLayout(false);
             splitContainer.Panel2.PerformLayout();
@@ -191,9 +192,9 @@
         private TextBox logNameOriginal;
         private Button btnSave;
         private FlowLayoutPanel gbDialogues;
-        private Button btnOpenFolder;
+        private Button btnInputFolder;
         private Button btnSettings;
-        private Button button1;
-        private Button button2;
+        private Button btnOpenFile;
+        private Button btnOutputFolder;
     }
 }

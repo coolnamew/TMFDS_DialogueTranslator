@@ -63,7 +63,7 @@ namespace TMFDS_DialogueTranslator
             CurrentDialogue.logName = logNameTranslation.Text;
         }
 
-        private void groupBox1_Resize(object sender, EventArgs e)
+        private void gbDialogues_Resize(object sender, EventArgs e)
         {
             foreach (var control in frameControls)
             {
@@ -79,20 +79,20 @@ namespace TMFDS_DialogueTranslator
 
         private void lbFiles_SelectedIndexChanged(object sender, EventArgs e)
         {
-            button1.Enabled = true;
+            btnOpenFile.Enabled = true;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnOpenFile_Click(object sender, EventArgs e)
         {
             if (lbFiles.SelectedIndex == -1) { return; }
             DialogueFileManager.CurrentFileName = filenames[lbFiles.SelectedIndex];
             CurrentDialogue = DialogueFileManager.ReadDialogueFile();
             PutDialogueIntoGUI();
-            button1.Enabled = false;
+            btnOpenFile.Enabled = false;
             btnSave.Enabled = true;
         }
 
-        private void btnOpenFolder_Click(object sender, EventArgs e)
+        private void btnInputFolder_Click(object sender, EventArgs e)
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
             {
@@ -102,7 +102,7 @@ namespace TMFDS_DialogueTranslator
             });
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void btnOutputFolder_Click(object sender, EventArgs e)
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
             {
