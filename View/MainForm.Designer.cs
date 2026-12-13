@@ -182,6 +182,7 @@
             ((System.ComponentModel.ISupportInitialize)splitContainer).EndInit();
             splitContainer.ResumeLayout(false);
             ResumeLayout(false);
+            FormClosing += MainForm_FormClosing;
         }
 
         #endregion

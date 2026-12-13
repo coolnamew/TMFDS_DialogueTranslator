@@ -42,6 +42,8 @@ namespace TMFDS_DialogueTranslator.Model
         /// The name this dialogue given in Logs
         /// </summary>
         public string logName;
+
+        public string logNameTranslated = "";
         /// <summary>
         /// Type of dialogue
         /// </summary>
@@ -184,6 +186,7 @@ namespace TMFDS_DialogueTranslator.Model
         /// Time after this line before the next line
         /// </summary>
         public double msgDelay;
+        public string txtTranslated = "";
         public DialoguePart(string _txt, double _charDelay, bool _clearPrev, double _msgDelay)
         {
             txt = _txt.Trim().Trim('\"');

@@ -27,6 +27,15 @@ namespace TMFDS_DialogueTranslator
             filenames = Directory.GetFiles(Settings.Instance.InputFolder);
             foreach (string filename in filenames)
                 lbFiles.Items.Add(filename.Split('\\').Last());
+            if (filenames.Contains(Settings.Instance.PreviousFile))
+            {
+                lbFiles.SelectedIndex = filenames.IndexOf(Settings.Instance.PreviousFile);
+                DialogueFileManager.CurrentFileName = Settings.Instance.PreviousFile;
+                CurrentDialogue = DialogueFileManager.ReadDialogueFile();
+                PutDialogueIntoGUI();
+                btnOpenFile.Enabled = false;
+                btnSave.Enabled = true;
+            }
         }
         public void PutDialogueIntoGUI()
         {
@@ -103,6 +112,7 @@ namespace TMFDS_DialogueTranslator
             PutDialogueIntoGUI();
             btnOpenFile.Enabled = false;
             btnSave.Enabled = true;
+            Settings.Instance.PreviousFile = filenames[lbFiles.SelectedIndex];
         }
 
         private void btnInputFolder_Click(object sender, EventArgs e)
@@ -123,6 +133,10 @@ namespace TMFDS_DialogueTranslator
                 UseShellExecute = true,
                 Verb = "open"
             });
+        }
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Settings.Instance.Write();
         }
     }
 

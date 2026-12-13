@@ -38,6 +38,8 @@ namespace TMFDS_DialogueTranslator.Model
         public string AcronimQ { get; set; } = "Q";
         public string InputFolder { get; set; } = "";
         public string OutputFolder { get; set; } = "";
+        public string PreviousFile { get; set; } = "";
+        public bool IsDarkTheme { get; set; } = false;
         public void Write()
         {
             StreamWriter writer = new(settingsFileName);
