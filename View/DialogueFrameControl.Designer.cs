@@ -32,6 +32,7 @@
             btnCopy = new Button();
             btnAdd = new Button();
             btnRemove = new Button();
+            btnSeeDeleted = new Button();
             SuspendLayout();
             // 
             // speakerName
@@ -73,16 +74,28 @@
             btnRemove.UseVisualStyleBackColor = true;
             btnRemove.Click += btnRemove_Click;
             // 
+            // btnSeeDeleted
+            // 
+            btnSeeDeleted.Location = new Point(297, 3);
+            btnSeeDeleted.Name = "btnSeeDeleted";
+            btnSeeDeleted.Size = new Size(32, 23);
+            btnSeeDeleted.TabIndex = 6;
+            btnSeeDeleted.Text = "<-";
+            btnSeeDeleted.UseVisualStyleBackColor = true;
+            btnSeeDeleted.Visible = false;
+            btnSeeDeleted.Click += btnSeeDeleted_Click;
+            // 
             // DialogueFrameControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnSeeDeleted);
             Controls.Add(btnRemove);
             Controls.Add(btnAdd);
             Controls.Add(btnCopy);
             Controls.Add(speakerName);
             Name = "DialogueFrameControl";
-            Size = new Size(313, 55);
+            Size = new Size(360, 55);
             Resize += DialogueFrameControl_Resize;
             ResumeLayout(false);
         }
@@ -92,5 +105,6 @@
         private Button btnCopy;
         private Button btnAdd;
         private Button btnRemove;
+        private Button btnSeeDeleted;
     }
 }

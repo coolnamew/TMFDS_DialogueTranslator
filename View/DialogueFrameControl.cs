@@ -6,31 +6,33 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using TMFDS_DialogueTranslator.Model;
+using TMFDS_DialogueTranslator.View;
 
 namespace TMFDS_DialogueTranslator
 {
     public partial class DialogueFrameControl : UserControl
     {
-        public DialogueFrame Frame;
-        public readonly List<DialogueLineControl> lineControls = [];
-        public MainForm MainForm;
+        public DialogueFrame Frame { get; }
+        private DialoguePart DeletedPart { get; set; }
+        public List<DialogueLineControl> LineControls { get; }
+        public MainForm MainForm { get; }
         public DialogueFrameControl()
         {
             InitializeComponent();
         }
-        public DialogueFrameControl(DialogueFrame frame,MainForm form)
+        public DialogueFrameControl(DialogueFrame frame, MainForm form)
         {
             InitializeComponent();
             MainForm = form;
             Frame = frame;
-
+            LineControls = [];
             speakerName.Text = "~~~ " + SpeakerEnumToSpeakerName(Frame.speaker) + " ~~~";
             int fromTopInPixels = 30;
             foreach (DialoguePart part in Frame.dialogueParts)
             {
-                lineControls.Add(new(part));
+                LineControls.Add(new(part));
             }
-            foreach (var control in lineControls)
+            foreach (var control in LineControls)
             {
                 this.Controls.Add(control);
                 control.Top = fromTopInPixels;
@@ -55,7 +57,7 @@ namespace TMFDS_DialogueTranslator
 
         private void DialogueFrameControl_Resize(object sender, EventArgs e)
         {
-            foreach (var control in lineControls)
+            foreach (var control in LineControls)
             {
                 control.Width = Width;
             }
@@ -68,19 +70,31 @@ namespace TMFDS_DialogueTranslator
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            Frame.dialogueParts.Add(new DialoguePart());
+            AddDeleteForm form = new AddDeleteForm(Frame.dialogueParts,false);
+            DialogResult result = form.ShowDialog();
+            if (result == DialogResult.Cancel) { return; }
+            for (int i = 0; i < form.InputedAmount; i++)
+            {
+                Frame.dialogueParts.Insert(form.InputedIndex, new DialoguePart());
+            }
             MainForm.PutDialogueIntoGUI();
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Are you sure?","Deletion", 
-                buttons: MessageBoxButtons.OKCancel);
-            if (result == DialogResult.OK)
-            {
-                Frame.dialogueParts.RemoveAt(Frame.dialogueParts.Count - 1);
-                MainForm.PutDialogueIntoGUI();
-            }
+            AddDeleteForm form = new AddDeleteForm(Frame.dialogueParts,true);
+            DialogResult result = form.ShowDialog();
+            if (result == DialogResult.Cancel) { return; }
+            DeletedPart = Frame.dialogueParts[form.InputedIndex];
+            Frame.dialogueParts.RemoveAt(form.InputedIndex);
+            MainForm.PutDialogueIntoGUI();
+            btnSeeDeleted.Visible = true;
+        }
+
+        private void btnSeeDeleted_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(string.Concat("$\n$\n$\n",DeletedPart.msgDelay, 
+                DeletedPart.charDelay, DeletedPart.clearPrev, DeletedPart.txt));
         }
     }
 }
