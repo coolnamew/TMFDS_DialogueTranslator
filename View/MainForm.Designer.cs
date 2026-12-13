@@ -33,6 +33,7 @@
             btnOpenFile = new Button();
             lbFiles = new ListBox();
             btnInputFolder = new Button();
+            labelDialogueType = new Label();
             btnSettings = new Button();
             gbDialogues = new FlowLayoutPanel();
             btnSave = new Button();
@@ -59,6 +60,7 @@
             // 
             // splitContainer.Panel2
             // 
+            splitContainer.Panel2.Controls.Add(labelDialogueType);
             splitContainer.Panel2.Controls.Add(btnSettings);
             splitContainer.Panel2.Controls.Add(gbDialogues);
             splitContainer.Panel2.Controls.Add(btnSave);
@@ -112,6 +114,15 @@
             btnInputFolder.UseVisualStyleBackColor = true;
             btnInputFolder.Click += btnInputFolder_Click;
             // 
+            // labelDialogueType
+            // 
+            labelDialogueType.AutoSize = true;
+            labelDialogueType.Location = new Point(14, 9);
+            labelDialogueType.Name = "labelDialogueType";
+            labelDialogueType.Size = new Size(121, 15);
+            labelDialogueType.TabIndex = 5;
+            labelDialogueType.Text = "No dialogue selected!";
+            // 
             // btnSettings
             // 
             btnSettings.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -129,9 +140,9 @@
             gbDialogues.AutoScroll = true;
             gbDialogues.BorderStyle = BorderStyle.FixedSingle;
             gbDialogues.FlowDirection = FlowDirection.TopDown;
-            gbDialogues.Location = new Point(15, 73);
+            gbDialogues.Location = new Point(15, 92);
             gbDialogues.Name = "gbDialogues";
-            gbDialogues.Size = new Size(503, 336);
+            gbDialogues.Size = new Size(503, 317);
             gbDialogues.TabIndex = 1;
             gbDialogues.WrapContents = false;
             gbDialogues.Resize += gbDialogues_Resize;
@@ -151,7 +162,7 @@
             // logNameTranslation
             // 
             logNameTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            logNameTranslation.Location = new Point(16, 44);
+            logNameTranslation.Location = new Point(15, 63);
             logNameTranslation.Name = "logNameTranslation";
             logNameTranslation.PlaceholderText = "Translated log entry name....";
             logNameTranslation.Size = new Size(503, 23);
@@ -161,7 +172,7 @@
             // logNameOriginal
             // 
             logNameOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            logNameOriginal.Location = new Point(15, 15);
+            logNameOriginal.Location = new Point(14, 34);
             logNameOriginal.Name = "logNameOriginal";
             logNameOriginal.ReadOnly = true;
             logNameOriginal.Size = new Size(504, 23);
@@ -176,13 +187,13 @@
             Name = "MainForm";
             Text = "The Message From Deep Space Dialogue Translator";
             WindowState = FormWindowState.Maximized;
+            FormClosing += MainForm_FormClosing;
             splitContainer.Panel1.ResumeLayout(false);
             splitContainer.Panel2.ResumeLayout(false);
             splitContainer.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer).EndInit();
             splitContainer.ResumeLayout(false);
             ResumeLayout(false);
-            FormClosing += MainForm_FormClosing;
         }
 
         #endregion
@@ -197,5 +208,6 @@
         private Button btnSettings;
         private Button btnOpenFile;
         private Button btnOutputFolder;
+        private Label labelDialogueType;
     }
 }

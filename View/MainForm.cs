@@ -67,6 +67,21 @@ namespace TMFDS_DialogueTranslator
             {
                 control.Width = gbDialogues.Width;
             }
+            labelDialogueType.Text = CurrentDialogue.dialogueType switch
+            {
+                DialogueType.advancement => "Advancement",
+                DialogueType.computerUpdate => "Computer update",
+                DialogueType.conversation => "Conversation",
+                DialogueType.dictionary => "Dictionary",
+                DialogueType.dopplerBreak => "Doppler break",
+                DialogueType.entryNudge => "Entry nudge",
+                DialogueType.journalEntries => "JournalEntries",
+                DialogueType.miscListener => "Misc. Listener",
+                DialogueType.returnFromBreak => "Return from break",
+                DialogueType.struggleHint => "Struggle hint",
+                _ => "Error"
+
+            };
         }
 
 
