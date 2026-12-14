@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Xml.Linq;
 
 namespace TMFDS_DialogueTranslator.Model
 {
@@ -145,6 +146,8 @@ namespace TMFDS_DialogueTranslator.Model
         /// Delay of lines
         /// </summary>
         public readonly double msgDelay;
+        private readonly List<string> animations = [];
+        private readonly char[] punctuation = [',', '.', '!', '?', '-', ';', '—', ':'];
         public DialogueFrame(Speaker _speaker, double _msgDelay, List<DialoguePart> parts)
         {
             speaker = _speaker;
@@ -156,13 +159,44 @@ namespace TMFDS_DialogueTranslator.Model
             StringBuilder stringBuilder = new ();
             for (int i = 0; i < dialogueParts.Count; i++)
             {
-                if (i != 0 && dialogueParts[i].clearPrev && dialogueParts[i - 1].txt[0] != ' ')
-                {
-                    stringBuilder.Append(' ');
-                }
                 stringBuilder.Append(dialogueParts[i].txt);
+                if (dialogueParts[i].clearPrev)
+                {
+                    stringBuilder.Append("#");
+                    continue;
+                }
+                bool endsWithPunctuation = true;
+                // ^ is an Index from end operator,
+                // [^1] is the last element
+                // [^2] is the second-from-last element
+                if (dialogueParts[i].txt.EndsWith(' '))
+                    endsWithPunctuation = punctuation.Contains(dialogueParts[i].txt[^2]);
+                else
+                    endsWithPunctuation = punctuation.Contains(dialogueParts[i].txt[^1]);
+                if (!endsWithPunctuation)
+                    stringBuilder.Append("@");
             }
-            return stringBuilder.ToString();
+            string str = stringBuilder.ToString();
+            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
+            {
+                int num2 = 6;
+                while (num + num2 >= str.Length)
+                {
+                    num2--;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                animations.Add(str.Substring(num, num2));
+                str = str.Replace(str.Substring(num, num2),"$$");
+            }
+            
+            return str;
         }
     }
     /// <summary>
@@ -193,6 +227,14 @@ namespace TMFDS_DialogueTranslator.Model
             charDelay = _charDelay;
             clearPrev = _clearPrev;
             msgDelay = _msgDelay;
+        }
+        public DialoguePart(string _txt, double _charDelay, bool _clearPrev, double _msgDelay, string _txtTranslated)
+        {
+            txt = _txt.Trim().Trim('\"');
+            charDelay = _charDelay;
+            clearPrev = _clearPrev;
+            msgDelay = _msgDelay;
+            txtTranslated = _txtTranslated.Trim().Trim('\"');
         }
         public DialoguePart()
         {

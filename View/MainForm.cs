@@ -38,16 +38,12 @@ namespace TMFDS_DialogueTranslator
         }
         public void PutDialogueIntoGUI()
         {
-            foreach (DialogueFrameControl controlI in frameControls)
+            foreach (DialogueFrameControl control in frameControls)
             {
-                foreach (DialogueLineControl controlJ in controlI.LineControls)
-                {
-                    controlJ.Dispose();
-                    controlI.Controls.Remove(controlJ);
-                }
-                controlI.Dispose();
-                Controls.Add(controlI);
+                Controls.Remove(control);
+                control.Dispose();
             }
+            frameControls.Clear();
             if (CurrentDialogue == null) { throw new ArgumentNullException(); }
             logNameOriginal.Text = CurrentDialogue.logName;
             int fromTopInPixels = 0;

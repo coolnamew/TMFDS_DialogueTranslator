@@ -67,13 +67,13 @@
             splitContainer.Panel2.Controls.Add(logNameTranslation);
             splitContainer.Panel2.Controls.Add(logNameOriginal);
             splitContainer.Size = new Size(800, 450);
-            splitContainer.SplitterDistance = 266;
+            splitContainer.SplitterDistance = 221;
             splitContainer.TabIndex = 0;
             // 
             // btnOutputFolder
             // 
             btnOutputFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnOutputFolder.Location = new Point(207, 415);
+            btnOutputFolder.Location = new Point(162, 415);
             btnOutputFolder.Name = "btnOutputFolder";
             btnOutputFolder.Size = new Size(56, 23);
             btnOutputFolder.TabIndex = 5;
@@ -99,14 +99,14 @@
             lbFiles.FormattingEnabled = true;
             lbFiles.Location = new Point(12, 15);
             lbFiles.Name = "lbFiles";
-            lbFiles.Size = new Size(254, 394);
+            lbFiles.Size = new Size(206, 394);
             lbFiles.TabIndex = 0;
             lbFiles.SelectedIndexChanged += lbFiles_SelectedIndexChanged;
             // 
             // btnInputFolder
             // 
             btnInputFolder.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnInputFolder.Location = new Point(150, 415);
+            btnInputFolder.Location = new Point(105, 415);
             btnInputFolder.Name = "btnInputFolder";
             btnInputFolder.Size = new Size(51, 23);
             btnInputFolder.TabIndex = 3;
@@ -142,7 +142,7 @@
             gbDialogues.FlowDirection = FlowDirection.TopDown;
             gbDialogues.Location = new Point(15, 92);
             gbDialogues.Name = "gbDialogues";
-            gbDialogues.Size = new Size(503, 317);
+            gbDialogues.Size = new Size(548, 317);
             gbDialogues.TabIndex = 1;
             gbDialogues.WrapContents = false;
             gbDialogues.Resize += gbDialogues_Resize;
@@ -151,7 +151,7 @@
             // 
             btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnSave.Enabled = false;
-            btnSave.Location = new Point(443, 415);
+            btnSave.Location = new Point(488, 415);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(75, 23);
             btnSave.TabIndex = 2;
@@ -165,7 +165,7 @@
             logNameTranslation.Location = new Point(15, 63);
             logNameTranslation.Name = "logNameTranslation";
             logNameTranslation.PlaceholderText = "Translated log entry name....";
-            logNameTranslation.Size = new Size(503, 23);
+            logNameTranslation.Size = new Size(548, 23);
             logNameTranslation.TabIndex = 1;
             logNameTranslation.TextChanged += logNameTranslation_TextChanged;
             // 
@@ -175,7 +175,7 @@
             logNameOriginal.Location = new Point(14, 34);
             logNameOriginal.Name = "logNameOriginal";
             logNameOriginal.ReadOnly = true;
-            logNameOriginal.Size = new Size(504, 23);
+            logNameOriginal.Size = new Size(549, 23);
             logNameOriginal.TabIndex = 0;
             // 
             // MainForm

@@ -30,9 +30,9 @@
         {
             speakerName = new Label();
             btnCopy = new Button();
-            btnAdd = new Button();
-            btnRemove = new Button();
-            btnSeeDeleted = new Button();
+            tbOriginal = new TextBox();
+            tbTranslation = new TextBox();
+            btnCopyTranslated = new Button();
             SuspendLayout();
             // 
             // speakerName
@@ -42,11 +42,12 @@
             speakerName.Size = new Size(159, 15);
             speakerName.TabIndex = 2;
             speakerName.Text = "label1";
-            speakerName.TextAlign = ContentAlignment.MiddleCenter;
+            speakerName.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // btnCopy
             // 
-            btnCopy.Location = new Point(168, 3);
+            btnCopy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCopy.Location = new Point(318, 25);
             btnCopy.Name = "btnCopy";
             btnCopy.Size = new Size(47, 23);
             btnCopy.TabIndex = 3;
@@ -54,57 +55,57 @@
             btnCopy.UseVisualStyleBackColor = true;
             btnCopy.Click += btnCopy_Click;
             // 
-            // btnAdd
+            // tbOriginal
             // 
-            btnAdd.Location = new Point(221, 3);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(32, 23);
-            btnAdd.TabIndex = 4;
-            btnAdd.Text = "+";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
+            tbOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            tbOriginal.Location = new Point(3, 25);
+            tbOriginal.Name = "tbOriginal";
+            tbOriginal.ReadOnly = true;
+            tbOriginal.Size = new Size(309, 23);
+            tbOriginal.TabIndex = 7;
             // 
-            // btnRemove
+            // tbTranslation
             // 
-            btnRemove.Location = new Point(259, 3);
-            btnRemove.Name = "btnRemove";
-            btnRemove.Size = new Size(32, 23);
-            btnRemove.TabIndex = 5;
-            btnRemove.Text = "-";
-            btnRemove.UseVisualStyleBackColor = true;
-            btnRemove.Click += btnRemove_Click;
+            tbTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            tbTranslation.Location = new Point(3, 54);
+            tbTranslation.Name = "tbTranslation";
+            tbTranslation.PlaceholderText = "Your text here...";
+            tbTranslation.Size = new Size(309, 23);
+            tbTranslation.TabIndex = 8;
+            tbTranslation.TextChanged += tbTranslation_TextChanged;
             // 
-            // btnSeeDeleted
+            // btnCopyTranslated
             // 
-            btnSeeDeleted.Location = new Point(297, 3);
-            btnSeeDeleted.Name = "btnSeeDeleted";
-            btnSeeDeleted.Size = new Size(32, 23);
-            btnSeeDeleted.TabIndex = 6;
-            btnSeeDeleted.Text = "<-";
-            btnSeeDeleted.UseVisualStyleBackColor = true;
-            btnSeeDeleted.Visible = false;
-            btnSeeDeleted.Click += btnSeeDeleted_Click;
+            btnCopyTranslated.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCopyTranslated.Location = new Point(318, 53);
+            btnCopyTranslated.Name = "btnCopyTranslated";
+            btnCopyTranslated.Size = new Size(47, 23);
+            btnCopyTranslated.TabIndex = 9;
+            btnCopyTranslated.Text = "Copy";
+            btnCopyTranslated.UseVisualStyleBackColor = true;
+            btnCopyTranslated.Click += btnCopyTranslated_Click;
             // 
             // DialogueFrameControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(btnSeeDeleted);
-            Controls.Add(btnRemove);
-            Controls.Add(btnAdd);
+            Controls.Add(btnCopyTranslated);
+            Controls.Add(tbTranslation);
+            Controls.Add(tbOriginal);
             Controls.Add(btnCopy);
             Controls.Add(speakerName);
             Name = "DialogueFrameControl";
-            Size = new Size(360, 55);
+            Size = new Size(379, 96);
             Resize += DialogueFrameControl_Resize;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
         private Label speakerName;
         private Button btnCopy;
-        private Button btnAdd;
-        private Button btnRemove;
-        private Button btnSeeDeleted;
+        private TextBox tbOriginal;
+        private TextBox tbTranslation;
+        private Button btnCopyTranslated;
     }
 }
