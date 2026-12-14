@@ -1,23 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using TMFDS_DialogueTranslator.Model;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+﻿using TMFDS_DialogueTranslator.Model;
 
 namespace TMFDS_DialogueTranslator
 {
     public partial class DialogueLineControl : UserControl
     {
         private readonly DialoguePart Part;
-        private string animation;
-        public DialogueLineControl()
-        {
-            InitializeComponent();
-        }
+        private string? Animation { get; set; }
         public DialogueLineControl(DialoguePart part)
         {
             InitializeComponent();
@@ -27,35 +15,18 @@ namespace TMFDS_DialogueTranslator
                 lineOriginal.Text = part.txt;
                 return;
             }
-            string str = part.txt;
-            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
-            {
-                int num2 = 6;
-                while (num + num2 >= str.Length)
-                {
-                    num2--;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
-                animation = str.Substring(num, num2);
-                str = str.Replace(animation, "%%");
-            }
-            lineOriginal.Text = str;
+            lineOriginal.Text = RemoveAnimations(part.txt);
             upDownCharDelay.Text = part.charDelay.ToString();
             upDownMsgDelay.Text = part.msgDelay.ToString();
             checkClearPrev.Checked = part.clearPrev;
+            if (string.IsNullOrWhiteSpace(part.txtTranslated)) { return; }
+            lineTranslation.Text = RemoveAnimations(part.txtTranslated);
         }
 
         private void lineTranslation_TextChanged(object sender, EventArgs e)
         {
             if (String.IsNullOrWhiteSpace(lineTranslation.Text)) { return; }
-            Part.txt = lineTranslation.Text.Replace("%%", animation);
+            Part.txt = lineTranslation.Text.Replace("%%", Animation);
         }
 
         private void upDownMsgDelay_SelectedItemChanged(object sender, EventArgs e)
@@ -71,6 +42,30 @@ namespace TMFDS_DialogueTranslator
         private void checkClearPrev_CheckedChanged(object sender, EventArgs e)
         {
             Part.clearPrev = checkClearPrev.Checked;
+        }
+        private string RemoveAnimations(string str)
+        {
+            if (!string.IsNullOrWhiteSpace(Animation))
+                return str.Replace(Animation, "%%");
+            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
+            {
+                int num2 = 6;
+                while (num + num2 >= str.Length)
+                {
+                    num2--;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                Animation = str.Substring(num, num2);
+                str = str.Replace(Animation, "%%");
+            }
+            return str;
         }
     }
 }

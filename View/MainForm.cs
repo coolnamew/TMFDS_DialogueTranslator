@@ -30,8 +30,7 @@ namespace TMFDS_DialogueTranslator
             if (filenames.Contains(Settings.Instance.PreviousFile))
             {
                 lbFiles.SelectedIndex = filenames.IndexOf(Settings.Instance.PreviousFile);
-                DialogueFileManager.CurrentFileName = Settings.Instance.PreviousFile;
-                CurrentDialogue = DialogueFileManager.ReadDialogueFile();
+                CurrentDialogue = DialogueFileManager.ReadDialogueFile(Settings.Instance.PreviousFile);
                 PutDialogueIntoGUI();
                 btnOpenFile.Enabled = false;
                 btnSave.Enabled = true;
@@ -122,8 +121,7 @@ namespace TMFDS_DialogueTranslator
         private void btnOpenFile_Click(object sender, EventArgs e)
         {
             if (lbFiles.SelectedIndex == -1) { return; }
-            DialogueFileManager.CurrentFileName = filenames[lbFiles.SelectedIndex];
-            CurrentDialogue = DialogueFileManager.ReadDialogueFile();
+            CurrentDialogue = DialogueFileManager.ReadDialogueFile(filenames[lbFiles.SelectedIndex]);
             PutDialogueIntoGUI();
             btnOpenFile.Enabled = false;
             btnSave.Enabled = true;

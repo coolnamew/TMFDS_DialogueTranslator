@@ -2,7 +2,7 @@
 {
     public static class DialogueFileManager
     {
-        public static string CurrentFileName = "Dialogue Example.txt";
+        private static string CurrentFileName = "Dialogue Example.txt";
 
         private static UnityFileHeader? CurrentHeader = null;
         private static bool StringToBool(string str)
@@ -16,12 +16,13 @@
             };
         }
 
-        public static DialogueChunk ReadDialogueFile()
+        public static DialogueChunk ReadDialogueFile(string path)
         {
+            CurrentFileName = path.Split('\\').Last();
             ReadingStage currentStage = ReadingStage.GameObject;
             Dictionary<string, string> values = [];
             DialogueChunk chunk;
-            using (StreamReader reader = new(CurrentFileName))
+            using (StreamReader reader = new(Settings.Instance.InputFolder + "\\" + CurrentFileName))
             {
                 string? line;
                 string key;
@@ -108,9 +109,54 @@
                     values.Clear();
                 }
             }
-            //JsonSerializerOptions o = new();
-            //o.IncludeFields = true;
-            //MessageBox.Show(JsonSerializer.Serialize(chunk, o));
+
+            if (!File.Exists(Settings.Instance.OutputFolder + "\\" + CurrentFileName))
+                return chunk;
+            using (StreamReader reader = new(Settings.Instance.OutputFolder + "\\" + CurrentFileName))
+            {
+                string? line;
+                string key;
+                string value;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (!line.Contains('=')) { continue; }
+                    (key, value) = ProcessLineWithVar(line);
+                    if (key == "logName") { chunk.logNameTranslated = value; break; }
+                    if (key == "size") { currentStage = ReadingStage.Frames; break; }
+                }
+                int partsProcessed = 0;
+                int framesProcessed = 0;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (!line.Contains('=')) { continue; }
+                    (key, value) = ProcessLineWithVar(line);
+                    if (key == "size" && currentStage == ReadingStage.Frames)
+                    {
+                        currentStage = ReadingStage.Parts;
+                        partsProcessed = 0;
+                        values.Clear();
+                        continue;
+                    }
+                    if (key != "msgDelay")
+                    {
+                        values.Add(key, value);
+                        continue;
+                    }
+                    if (values.Count > 0)
+                    {
+                        string translatredText = values["txt"].Trim().Trim('\"');
+                        chunk.frames[framesProcessed].dialogueParts[partsProcessed]
+                            .txtTranslated = translatredText;
+                        partsProcessed++;
+                        values.Clear();
+                        continue;
+                    }
+                    currentStage = ReadingStage.Frames;
+                    framesProcessed++;
+                    values.Clear();
+                }
+            }
+
             return chunk;
         }
         public static void WriteDialogueFile(DialogueChunk chunk)
