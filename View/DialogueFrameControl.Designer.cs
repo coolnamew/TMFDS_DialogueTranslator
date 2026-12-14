@@ -96,7 +96,6 @@
             Controls.Add(speakerName);
             Name = "DialogueFrameControl";
             Size = new Size(379, 96);
-            Resize += DialogueFrameControl_Resize;
             ResumeLayout(false);
             PerformLayout();
         }

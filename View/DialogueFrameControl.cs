@@ -35,11 +35,6 @@ namespace TMFDS_DialogueTranslator
             tbOriginal.Text = Frame.GetMergedDialogueString();
         }
 
-        private void DialogueFrameControl_Resize(object sender, EventArgs e)
-        {
-            
-        }
-
         private void btnCopy_Click(object sender, EventArgs e)
         {
             Clipboard.SetText(Frame.GetMergedDialogueString());
