@@ -1,4 +1,6 @@
-﻿namespace TMFDS_DialogueTranslator
+﻿using TMFDS_DialogueTranslator.View;
+
+namespace TMFDS_DialogueTranslator
 {
     partial class DialogueFrameControl
     {
@@ -30,8 +32,8 @@
         {
             speakerName = new Label();
             btnCopy = new Button();
-            tbOriginal = new TextBox();
-            tbTranslation = new TextBox();
+            tbOriginal = new CustomTextBox();
+            tbTranslation = new CustomTextBox();
             btnCopyTranslated = new Button();
             SuspendLayout();
             // 
@@ -47,7 +49,7 @@
             // btnCopy
             // 
             btnCopy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCopy.Location = new Point(318, 25);
+            btnCopy.Location = new Point(265, 24);
             btnCopy.Name = "btnCopy";
             btnCopy.Size = new Size(47, 23);
             btnCopy.TabIndex = 3;
@@ -59,25 +61,27 @@
             // 
             tbOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             tbOriginal.Location = new Point(3, 25);
+            tbOriginal.Multiline = true;
             tbOriginal.Name = "tbOriginal";
             tbOriginal.ReadOnly = true;
-            tbOriginal.Size = new Size(309, 23);
+            tbOriginal.Size = new Size(256, 23);
             tbOriginal.TabIndex = 7;
             // 
             // tbTranslation
             // 
             tbTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             tbTranslation.Location = new Point(3, 54);
+            tbTranslation.Multiline = true;
             tbTranslation.Name = "tbTranslation";
             tbTranslation.PlaceholderText = "Your text here...";
-            tbTranslation.Size = new Size(309, 23);
+            tbTranslation.Size = new Size(256, 23);
             tbTranslation.TabIndex = 8;
             tbTranslation.TextChanged += tbTranslation_TextChanged;
             // 
             // btnCopyTranslated
             // 
             btnCopyTranslated.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCopyTranslated.Location = new Point(318, 53);
+            btnCopyTranslated.Location = new Point(265, 53);
             btnCopyTranslated.Name = "btnCopyTranslated";
             btnCopyTranslated.Size = new Size(47, 23);
             btnCopyTranslated.TabIndex = 9;
@@ -103,8 +107,8 @@
         #endregion
         private Label speakerName;
         private Button btnCopy;
-        private TextBox tbOriginal;
-        private TextBox tbTranslation;
+        private CustomTextBox tbOriginal;
+        private CustomTextBox tbTranslation;
         private Button btnCopyTranslated;
     }
 }

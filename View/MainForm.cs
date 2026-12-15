@@ -99,7 +99,7 @@ namespace TMFDS_DialogueTranslator
         {
             foreach (var control in frameControls)
             {
-                control.Width = gbDialogues.Width;
+                control.Width = Convert.ToInt32(gbDialogues.Width * 0.9);
             }
         }
 
