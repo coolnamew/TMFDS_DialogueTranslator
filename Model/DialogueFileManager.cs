@@ -1,9 +1,13 @@
-﻿namespace TMFDS_DialogueTranslator.Model
+﻿using System.Text;
+using System.Text.RegularExpressions;
+
+namespace TMFDS_DialogueTranslator.Model
 {
     public static class DialogueFileManager
     {
         private static string CurrentFileName = "Dialogue Example.txt";
-
+        private readonly static char[] punctuation = [',', '.', '!', '?', '-', ';', '—', ':'];
+        private static readonly Random random = new();
         private static UnityFileHeader? CurrentHeader = null;
         private static bool StringToBool(string str)
         {
@@ -126,6 +130,8 @@
                 }
                 int partsProcessed = 0;
                 int framesProcessed = 0;
+                List<DialoguePart> parts = [];
+                //string translatedText = "";
                 while ((line = reader.ReadLine()) != null)
                 {
                     if (!line.Contains('=')) { continue; }
@@ -144,14 +150,20 @@
                     }
                     if (values.Count > 0)
                     {
-                        string translatredText = values["txt"].Trim().Trim('\"');
-                        chunk.frames[framesProcessed].dialogueParts[partsProcessed]
-                            .txtTranslated = translatredText;
+                        parts.Add( new DialoguePart(
+                            values["txt"],
+                            Convert.ToDouble(values["charDelay"]),
+                            StringToBool(values["clearPrev"]),
+                            Convert.ToDouble(value)
+                        ));
                         partsProcessed++;
                         values.Clear();
                         continue;
                     }
                     currentStage = ReadingStage.Frames;
+                    chunk.frames[framesProcessed].translatedText = 
+                        MergeDialogueStrings(chunk.frames[framesProcessed],null);
+                    parts.Clear();
                     framesProcessed++;
                     values.Clear();
                 }
@@ -180,8 +192,8 @@
                 stream.WriteLine($" 1 string logName = \"{chunk.logName}\"");
                 stream.WriteLine(" 0 int dialogueType = " + (int)chunk.dialogueType);
                 stream.WriteLine(" 1 UInt8 isHint = " + Convert.ToInt32(chunk.isHint));
-                stream.WriteLine(" 1 string raw = " + chunk.raw); // TODO
-                stream.WriteLine(" 1 string processedRaw = " + chunk.processedRaw); // TODO
+                stream.WriteLine(" 1 string raw = " + chunk.raw);
+                stream.WriteLine(" 1 string processedRaw = " + chunk.processedRaw);
                 stream.WriteLine(" 0 int uniqueID = " + chunk.uniqueID);
 
                 stream.WriteLine(" 0 DialogueFrame frames");
@@ -189,19 +201,62 @@
                 stream.WriteLine("   0 int size = " + chunk.frames.Length);
                 for (int i = 0; i < chunk.frames.Length; i++)
                 {
-                    int partsCount = chunk.frames[i].dialogueParts.Count;
+
                     stream.WriteLine($"   [{i}]");
                     stream.WriteLine("    0 DialogueFrame data");
                     stream.WriteLine("     0 int speaker = " + (int)chunk.frames[i].speaker);
                     stream.WriteLine("     0 DialoguePart dialogueParts");
-                    stream.WriteLine($"      1 Array Array ({partsCount} items)");
-                    stream.WriteLine("       0 int size = " + partsCount);
-                    for (int j = 0; j < partsCount; j++)
+
+                    List<DialoguePart> parts = [];
+                    int startIndex = 0;
+                    string str = chunk.frames[i].translatedText;
+                    foreach (string anim in chunk.frames[i].animations)
                     {
-                        DialoguePart part = chunk.frames[i].dialogueParts[j];
+                        str = ReplaceFirst(str, "$$", anim);
+                    }
+                    
+                    for (int j = 0; j < str.Length; j++)
+                    {
+                        switch (str[j])
+                        {
+                            case '#':
+                                string text = str.Substring(startIndex, j - startIndex + 1);
+                                double delay = random.NextDouble() * (2.3 - 1.5) + 1.5;
+                                parts.Add(new DialoguePart(text,0,true,delay));
+                                startIndex = j + 1;
+                                break;
+                            case '@':
+                                string text2 = str.Substring(startIndex, j - startIndex + 1);
+                                double delay2 = random.NextDouble() * (2.3 - 1.5) + 1.5;
+                                parts.Add(new DialoguePart(text2, 0, false, delay2));
+                                startIndex = j + 1;
+                                break;
+                            case ',':
+                                string text3 = str.Substring(startIndex, j - startIndex + 1);
+                                double delay3 = random.NextDouble() * (1.7 - 1.2) + 1.2;
+                                parts.Add(new DialoguePart(text3, 0, false, delay3));
+                                startIndex = j + 1;
+                                break;
+                            case '.':
+                            case '!':
+                            case '?':
+                                string text4 = str.Substring(startIndex, j - startIndex + 1);
+                                double delay4 = random.NextDouble() * (2.3 - 1.5) + 1.5;
+                                parts.Add(new DialoguePart(text4, 0, false, delay4));
+                                startIndex = j + 1;
+                                break;
+                        }
+                    }
+                    if (str.Length == 0)
+                        parts = chunk.frames[i].dialogueParts;
+                    stream.WriteLine($"      1 Array Array ({parts.Count} items)");
+                    stream.WriteLine("       0 int size = " + parts.Count);
+                    for (int j = 0; j < parts.Count; j++)
+                    {
+                        DialoguePart part = parts[j];
                         stream.WriteLine($"       [{j}]");
                         stream.WriteLine("        0 DialoguePart data");
-                        stream.WriteLine($"         1 string txt = \"{part.txt}\"");
+                        stream.WriteLine($"        1 string txt = \"{part.txt}\"");
                         stream.WriteLine("         0 float charDelay = " + part.charDelay);
                         stream.WriteLine("         1 UInt8 clearPrev = " + Convert.ToInt32(part.clearPrev));
                         stream.WriteLine("         0 float msgDelay = " + part.msgDelay);
@@ -215,6 +270,61 @@
             string[] split = line.Trim().Split('=');
             string[] leftPart = split[0].Split(' ');
             return (leftPart[2], split[1]);
+        }
+        private static string ReplaceFirst(string text, string search, string replace)
+        {
+            int pos = text.IndexOf(search);
+            if (pos < 0)
+            {
+                return text;
+            }
+            return string.Concat(text.AsSpan(0, pos), replace, text.AsSpan(pos + search.Length));
+        }
+        public static string MergeDialogueStrings(DialogueFrame frame, List<DialoguePart>? parts)
+        {
+            if (parts == null)
+                parts = frame.dialogueParts;
+            StringBuilder stringBuilder = new();
+            for (int i = 0; i < parts.Count; i++)
+            {
+                stringBuilder.Append(parts[i].txt);
+                if (parts[i].clearPrev)
+                {
+                    stringBuilder.Append('#');
+                    continue;
+                }
+                bool endsWithPunctuation = true;
+                // ^ is an Index from end operator,
+                // [^1] is the last element
+                // [^2] is the second-from-last element
+                if (parts[i].txt.EndsWith(' '))
+                    endsWithPunctuation = punctuation.Contains(parts[i].txt[^2]);
+                else
+                    endsWithPunctuation = punctuation.Contains(parts[i].txt[^1]);
+                if (!endsWithPunctuation)
+                    stringBuilder.Append("@");
+            }
+            string str = stringBuilder.ToString();
+            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
+            {
+                int num2 = 6;
+                while (num + num2 >= str.Length)
+                {
+                    num2--;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
+                {
+                    num2++;
+                }
+                frame.animations.Add(str.Substring(num, num2));
+                str = str.Replace(str.Substring(num, num2), "$$");
+            }
+
+            return str;
         }
     }
 

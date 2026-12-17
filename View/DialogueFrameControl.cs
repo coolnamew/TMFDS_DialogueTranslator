@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.ComponentModel;
 using TMFDS_DialogueTranslator.Model;
-using TMFDS_DialogueTranslator.View;
 
 namespace TMFDS_DialogueTranslator
 {
@@ -14,7 +7,6 @@ namespace TMFDS_DialogueTranslator
     {
         public DialogueFrame Frame { get; }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string TranslatedText { get; set; } = "";
         public MainForm MainForm { get; }
         public DialogueFrameControl(DialogueFrame frame, MainForm form)
         {
@@ -32,22 +24,23 @@ namespace TMFDS_DialogueTranslator
                 Speaker.Qopilot => "Qopilot",
                 _ => "Error",
             };
-            tbOriginal.Text = Frame.GetMergedDialogueString();
+            tbOriginal.Text = DialogueFileManager.MergeDialogueStrings(Frame,null);
+            tbTranslation.Text = Frame.translatedText;
         }
 
         private void btnCopy_Click(object sender, EventArgs e)
         {
-            Clipboard.SetText(Frame.GetMergedDialogueString());
+            Clipboard.SetText(DialogueFileManager.MergeDialogueStrings(Frame, null));
         }
 
         private void btnCopyTranslated_Click(object sender, EventArgs e)
         {
-            Clipboard.SetText(Frame.GetMergedDialogueString());
+            Clipboard.SetText(DialogueFileManager.MergeDialogueStrings(Frame, null));
         }
 
         private void tbTranslation_TextChanged(object sender, EventArgs e)
         {
-            TranslatedText = tbTranslation.Text;
+            Frame.translatedText = tbTranslation.Text;
         }
 
         //private void btnAdd_Click(object sender, EventArgs e)
