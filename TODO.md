@@ -1,3 +1,5 @@
 ﻿# List of various bugs that need fixing
 - [x] fix '#' symbol being written to file instead being ignored
-- [] fix 'clearPrev = 1' being assigned to DialoguePart BEFORE the DialoguePart that actually contains the '#' symbol
+- [ ] fix 'clearPrev = 1' being assigned to DialoguePart BEFORE the DialoguePart that actually contains the '#' symbol
+- [ ] fix 'raw' and 'processedRaw' using original text and not translated one
+- [ ] fix 'processedRaw' not removing '#' and '@' symbols
