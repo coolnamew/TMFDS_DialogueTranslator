@@ -180,7 +180,7 @@ namespace TMFDS_DialogueTranslator.Model
         public double msgDelay;
         public DialoguePart(string _txt, double _charDelay, bool _clearPrev, double _msgDelay)
         {
-            txt = _txt.Trim().Trim('\"');
+            txt = _txt.Trim().Trim('\"').Replace("#","").Replace("@", "");
             charDelay = _charDelay;
             clearPrev = _clearPrev;
             msgDelay = _msgDelay;

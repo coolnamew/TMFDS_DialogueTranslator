@@ -220,14 +220,14 @@ namespace TMFDS_DialogueTranslator.Model
                         switch (str[j])
                         {
                             case '#':
-                                string text = str.Substring(startIndex, j - startIndex).Replace("#", "");
+                                string text = str.Substring(startIndex, j - startIndex);
                                 double delay = random.NextDouble() * (2.3 - 1.5) + 1.5;
                                 parts.Add(new DialoguePart(text,0,true,delay));
                                 startIndex = j;
                                 j += 2;
                                 break;
                             case '@':
-                                string text2 = str.Substring(startIndex, j - startIndex).Replace("@", "");
+                                string text2 = str.Substring(startIndex, j - startIndex);
                                 double delay2 = random.NextDouble() * (2.3 - 1.5) + 1.5;
                                 parts.Add(new DialoguePart(text2, 0, false, delay2));
                                 startIndex = j;
