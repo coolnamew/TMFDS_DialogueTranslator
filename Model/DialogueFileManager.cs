@@ -161,8 +161,7 @@ namespace TMFDS_DialogueTranslator.Model
                         continue;
                     }
                     currentStage = ReadingStage.Frames;
-                    chunk.frames[framesProcessed].translatedText = 
-                        MergeDialogueStrings(chunk.frames[framesProcessed],null);
+                    chunk.frames[framesProcessed].translatedText = MergeDialogueStrings(null,parts);
                     parts.Clear();
                     framesProcessed++;
                     values.Clear();
@@ -210,51 +209,63 @@ namespace TMFDS_DialogueTranslator.Model
                     List<DialoguePart> parts = [];
                     int startIndex = 0;
                     string str = chunk.frames[i].translatedText;
+                    
                     foreach (string anim in chunk.frames[i].animations)
                     {
                         str = ReplaceFirst(str, "$$", anim);
                     }
-                    
-                    for (int j = 0; j < str.Length; j++)
+                    int j = 0;
+                    while(j < str.Length)
                     {
                         switch (str[j])
                         {
                             case '#':
-                                string text = str.Substring(startIndex, j - startIndex + 1);
+                                string text = str.Substring(startIndex, j - startIndex).Replace("#", "");
                                 double delay = random.NextDouble() * (2.3 - 1.5) + 1.5;
                                 parts.Add(new DialoguePart(text,0,true,delay));
-                                startIndex = j + 1;
+                                startIndex = j;
+                                j += 2;
                                 break;
                             case '@':
-                                string text2 = str.Substring(startIndex, j - startIndex + 1);
+                                string text2 = str.Substring(startIndex, j - startIndex).Replace("@", "");
                                 double delay2 = random.NextDouble() * (2.3 - 1.5) + 1.5;
                                 parts.Add(new DialoguePart(text2, 0, false, delay2));
-                                startIndex = j + 1;
+                                startIndex = j;
+                                j += 2;
                                 break;
                             case ',':
-                                string text3 = str.Substring(startIndex, j - startIndex + 1);
+                                string text3 = str.Substring(startIndex, j - startIndex);
                                 double delay3 = random.NextDouble() * (1.7 - 1.2) + 1.2;
                                 parts.Add(new DialoguePart(text3, 0, false, delay3));
-                                startIndex = j + 1;
+                                startIndex = j;
+                                j += 2;
                                 break;
                             case '.':
                             case '!':
                             case '?':
-                                string text4 = str.Substring(startIndex, j - startIndex + 1);
+                                string text4 = str.Substring(startIndex, j - startIndex);
                                 double delay4 = random.NextDouble() * (2.3 - 1.5) + 1.5;
                                 parts.Add(new DialoguePart(text4, 0, false, delay4));
-                                startIndex = j + 1;
+                                startIndex = j;
+                                j += 2;
                                 break;
                         }
+                        j++;
+                    }
+                    if (startIndex <  str.Length)
+                    {
+                        string text = str.Substring(startIndex, str.Length - startIndex);
+                        double delay = random.NextDouble() * (2.3 - 1.5) + 1.5;
+                        parts.Add(new DialoguePart(text, 0, false, delay));
                     }
                     if (str.Length == 0)
-                        parts = chunk.frames[i].dialogueParts;
+                        parts = [new DialoguePart("",0,false,0)];
                     stream.WriteLine($"      1 Array Array ({parts.Count} items)");
                     stream.WriteLine("       0 int size = " + parts.Count);
-                    for (int j = 0; j < parts.Count; j++)
+                    for (int k = 0; k < parts.Count; k++)
                     {
-                        DialoguePart part = parts[j];
-                        stream.WriteLine($"       [{j}]");
+                        DialoguePart part = parts[k];
+                        stream.WriteLine($"       [{k}]");
                         stream.WriteLine("        0 DialoguePart data");
                         stream.WriteLine($"        1 string txt = \"{part.txt}\"");
                         stream.WriteLine("         0 float charDelay = " + part.charDelay);
@@ -280,10 +291,10 @@ namespace TMFDS_DialogueTranslator.Model
             }
             return string.Concat(text.AsSpan(0, pos), replace, text.AsSpan(pos + search.Length));
         }
-        public static string MergeDialogueStrings(DialogueFrame frame, List<DialoguePart>? parts)
+        public static string MergeDialogueStrings(DialogueFrame? frame, List<DialoguePart>? parts)
         {
-            if (parts == null)
-                parts = frame.dialogueParts;
+            parts ??= frame!.dialogueParts;
+            if (parts.Count == 1 && parts[0].txt == "") { return ""; }
             StringBuilder stringBuilder = new();
             for (int i = 0; i < parts.Count; i++)
             {
@@ -305,6 +316,7 @@ namespace TMFDS_DialogueTranslator.Model
                     stringBuilder.Append("@");
             }
             string str = stringBuilder.ToString();
+            if (string.IsNullOrEmpty(str)) { return ""; }
             for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
             {
                 int num2 = 6;
@@ -320,7 +332,7 @@ namespace TMFDS_DialogueTranslator.Model
                 {
                     num2++;
                 }
-                frame.animations.Add(str.Substring(num, num2));
+                frame?.animations.Add(str.Substring(num, num2));
                 str = str.Replace(str.Substring(num, num2), "$$");
             }
 
