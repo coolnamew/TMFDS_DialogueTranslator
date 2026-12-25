@@ -31,7 +31,8 @@ namespace TMFDS_DialogueTranslator.Model
     /// </summary>
     public class DialogueChunk
     {
-        private string _raw = "";
+        //private string _raw = "";
+
         /// <summary>
         /// Will play again (without being logged), if called for again. 
         /// Useful for catching bugs with Doppler Breaks and other events 
@@ -60,7 +61,36 @@ namespace TMFDS_DialogueTranslator.Model
         { 
             get
             {
-                if (_raw != "") { return _raw; }
+                //if (_raw != "") { return _raw; }
+                //string result = "\"";
+                //for (int i = 0; i < frames.Length; i++)
+                //{
+                //    result += frames[i].speaker switch
+                //    {
+                //        Speaker.Alan => Settings.Instance.AcronimA,
+                //        Speaker.BScientist => Settings.Instance.AcronimB,
+                //        Speaker.Carrie => Settings.Instance.AcronimC,
+                //        Speaker.Doppler => Settings.Instance.AcronimD,
+                //        Speaker.AutoLog => Settings.Instance.AcronimL,
+                //        Speaker.Pilot => Settings.Instance.AcronimP,
+                //        Speaker.Qopilot => Settings.Instance.AcronimQ,
+                //        _ => "error",
+                //    };
+                //    result += ": " + Global.MergeDialogueStrings(frames[i]) + "\\n\\n";
+                //}
+                //result += "\"";
+                //_raw = result;
+                //return _raw;
+                return "\"i dont think this field is actually used in game\"";
+            } 
+        }
+        /// <summary>
+        /// Entire dialogue in one string, but without all of the parser tokens.
+        /// </summary>
+        public string processedRaw
+        {
+            get
+            {
                 string result = "\"";
                 for (int i = 0; i < frames.Length; i++)
                 {
@@ -75,17 +105,18 @@ namespace TMFDS_DialogueTranslator.Model
                         Speaker.Qopilot => Settings.Instance.AcronimQ,
                         _ => "error",
                     };
-                    result += ": " + Global.MergeDialogueStrings(frames[i]) + "\\n\\n";
+                    result += ": ";
+                    if (frames[i].translatedText != "")
+                        result += frames[i].translatedText;
+                    else
+                        result += "Not translated yet";
+                    result += "\\n\\n";
                 }
                 result += "\"";
-                _raw = result;
-                return _raw;
-            } 
+                result = result.Replace("$$", "").Replace("#", "").Replace("@", "");
+                return result;
+            }
         }
-        /// <summary>
-        /// raw, but without all of the parser tokens.
-        /// </summary>
-        public string processedRaw => raw.Replace("$$","").Replace("#","").Replace("@","");
         /// <summary>
         /// ID of dialogue. Do not touch
         /// </summary>
@@ -102,31 +133,6 @@ namespace TMFDS_DialogueTranslator.Model
             isHint = _isHint;
             uniqueID = _uniqueID;
             frames = new DialogueFrame[dialogueFrameCount];
-        }
-        public static string RemoveAnimCommands(string str)
-        {
-            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
-            {
-                int num2 = 6;
-                while (num + num2 >= str.Length)
-                {
-                    num2--;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
-                str = str.Remove(num, num2);
-            }
-            if (str.Contains("$anim"))
-            {
-                Console.WriteLine("Processed string still contains a '$anim' token.");
-            }
-            return str;
         }
     }
     /// <summary>
