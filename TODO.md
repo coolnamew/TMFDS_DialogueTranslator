@@ -5,3 +5,6 @@
 - [x] fix 'processedRaw' not removing '#' and '@' symbols
 - [x] fix punctiation symbols being read as a part of next DialoguePart
 - [X] fix '@' symbol sometimes being added at the end of the string
+
+# Features to add:
+- [] button that copies entire dialogue, and button that copies entire translated dialogue
