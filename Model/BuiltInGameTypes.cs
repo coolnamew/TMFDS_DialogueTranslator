@@ -75,7 +75,7 @@ namespace TMFDS_DialogueTranslator.Model
                         Speaker.Qopilot => Settings.Instance.AcronimQ,
                         _ => "error",
                     };
-                    result += ": " + DialogueFileManager.MergeDialogueStrings(frames[i],null) + "\\n\\n";
+                    result += ": " + Global.MergeDialogueStrings(frames[i]) + "\\n\\n";
                 }
                 result += "\"";
                 _raw = result;
@@ -85,7 +85,7 @@ namespace TMFDS_DialogueTranslator.Model
         /// <summary>
         /// raw, but without all of the parser tokens.
         /// </summary>
-        public string processedRaw => raw.Replace("$$","");
+        public string processedRaw => raw.Replace("$$","").Replace("#","").Replace("@","");
         /// <summary>
         /// ID of dialogue. Do not touch
         /// </summary>

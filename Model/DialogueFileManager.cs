@@ -6,7 +6,6 @@ namespace TMFDS_DialogueTranslator.Model
     public static class DialogueFileManager
     {
         private static string CurrentFileName = "Dialogue Example.txt";
-        private readonly static char[] punctuation = [',', '.', '!', '?', '-', ';', '—', ':'];
         private static readonly Random random = new();
         private static UnityFileHeader? CurrentHeader = null;
         private static bool StringToBool(string str)
@@ -161,7 +160,7 @@ namespace TMFDS_DialogueTranslator.Model
                         continue;
                     }
                     currentStage = ReadingStage.Frames;
-                    chunk.frames[framesProcessed].translatedText = MergeDialogueStrings(null,parts);
+                    chunk.frames[framesProcessed].translatedText = Global.MergeDialogueStrings(parts);
                     parts.Clear();
                     framesProcessed++;
                     values.Clear();
@@ -234,19 +233,19 @@ namespace TMFDS_DialogueTranslator.Model
                                 j += 2;
                                 break;
                             case ',':
-                                string text3 = str.Substring(startIndex, j - startIndex);
+                                string text3 = str.Substring(startIndex, j - startIndex + 1);
                                 double delay3 = random.NextDouble() * (1.7 - 1.2) + 1.2;
                                 parts.Add(new DialoguePart(text3, 0, false, delay3));
-                                startIndex = j;
+                                startIndex = j + 1;
                                 j += 2;
                                 break;
                             case '.':
                             case '!':
                             case '?':
-                                string text4 = str.Substring(startIndex, j - startIndex);
+                                string text4 = str.Substring(startIndex, j - startIndex + 1);
                                 double delay4 = random.NextDouble() * (2.3 - 1.5) + 1.5;
                                 parts.Add(new DialoguePart(text4, 0, false, delay4));
-                                startIndex = j;
+                                startIndex = j + 1;
                                 j += 2;
                                 break;
                         }
@@ -291,53 +290,7 @@ namespace TMFDS_DialogueTranslator.Model
             }
             return string.Concat(text.AsSpan(0, pos), replace, text.AsSpan(pos + search.Length));
         }
-        public static string MergeDialogueStrings(DialogueFrame? frame, List<DialoguePart>? parts)
-        {
-            parts ??= frame!.dialogueParts;
-            if (parts.Count == 1 && parts[0].txt == "") { return ""; }
-            StringBuilder stringBuilder = new();
-            for (int i = 0; i < parts.Count; i++)
-            {
-                stringBuilder.Append(parts[i].txt);
-                if (parts[i].clearPrev)
-                {
-                    stringBuilder.Append('#');
-                    continue;
-                }
-                bool endsWithPunctuation = true;
-                // ^ is an Index from end operator,
-                // [^1] is the last element
-                // [^2] is the second-from-last element
-                if (parts[i].txt.EndsWith(' '))
-                    endsWithPunctuation = punctuation.Contains(parts[i].txt[^2]);
-                else
-                    endsWithPunctuation = punctuation.Contains(parts[i].txt[^1]);
-                if (!endsWithPunctuation)
-                    stringBuilder.Append("@");
-            }
-            string str = stringBuilder.ToString();
-            if (string.IsNullOrEmpty(str)) { return ""; }
-            for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
-            {
-                int num2 = 6;
-                while (num + num2 >= str.Length)
-                {
-                    num2--;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
-                frame?.animations.Add(str.Substring(num, num2));
-                str = str.Replace(str.Substring(num, num2), "$$");
-            }
-
-            return str;
-        }
+        
     }
 
     enum ReadingStage { GameObject, Script, Chunk, Frames, Parts }

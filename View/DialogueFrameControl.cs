@@ -24,18 +24,23 @@ namespace TMFDS_DialogueTranslator
                 Speaker.Qopilot => "Qopilot",
                 _ => "Error",
             };
-            tbOriginal.Text = DialogueFileManager.MergeDialogueStrings(Frame,null);
+            tbOriginal.Text = Global.MergeDialogueStrings(Frame);
+            string str = Frame.translatedText;
+            // ^ is an Index from end operator,
+            // [^1] is the last element
+            if (str.Length >0 && str[^1] == '@') { str = str.Substring(0, str.Length - 1); }
+            Frame.translatedText = str;
             tbTranslation.Text = Frame.translatedText;
         }
 
         private void btnCopy_Click(object sender, EventArgs e)
         {
-            Clipboard.SetText(DialogueFileManager.MergeDialogueStrings(Frame, null));
+            Clipboard.SetText(Global.MergeDialogueStrings(Frame));
         }
 
         private void btnCopyTranslated_Click(object sender, EventArgs e)
         {
-            Clipboard.SetText(DialogueFileManager.MergeDialogueStrings(Frame, null));
+            Clipboard.SetText(Global.MergeDialogueStrings(Frame));
         }
 
         private void tbTranslation_TextChanged(object sender, EventArgs e)
