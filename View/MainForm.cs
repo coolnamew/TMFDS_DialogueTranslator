@@ -46,6 +46,7 @@ namespace TMFDS_DialogueTranslator
             frameControls.Clear();
             if (CurrentDialogue == null) { throw new ArgumentNullException(); }
             logNameOriginal.Text = CurrentDialogue.logName;
+            logNameTranslation.Text = CurrentDialogue.logNameTranslated;
             int fromTopInPixels = 0;
             foreach (DialogueFrame frame in CurrentDialogue.frames)
             {

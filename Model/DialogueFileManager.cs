@@ -124,7 +124,7 @@ namespace TMFDS_DialogueTranslator.Model
                 {
                     if (!line.Contains('=')) { continue; }
                     (key, value) = ProcessLineWithVar(line);
-                    if (key == "logName") { chunk.logNameTranslated = value; break; }
+                    if (key == "logName") { chunk.logNameTranslated = value.Trim().Trim('\"'); continue; }
                     if (key == "size") { currentStage = ReadingStage.Frames; break; }
                 }
                 int partsProcessed = 0;
