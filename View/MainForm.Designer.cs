@@ -128,7 +128,7 @@
             // 
             btnCopyOriginal.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnCopyOriginal.Enabled = false;
-            btnCopyOriginal.Location = new Point(294, 553);
+            btnCopyOriginal.Location = new Point(293, 553);
             btnCopyOriginal.Margin = new Padding(3, 4, 3, 4);
             btnCopyOriginal.Name = "btnCopyOriginal";
             btnCopyOriginal.Size = new Size(113, 31);
@@ -141,7 +141,7 @@
             // 
             BtnCopyTranslated.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             BtnCopyTranslated.Enabled = false;
-            BtnCopyTranslated.Location = new Point(413, 553);
+            BtnCopyTranslated.Location = new Point(412, 553);
             BtnCopyTranslated.Margin = new Padding(3, 4, 3, 4);
             BtnCopyTranslated.Name = "BtnCopyTranslated";
             BtnCopyTranslated.Size = new Size(124, 31);
@@ -180,7 +180,7 @@
             gbDialogues.Location = new Point(17, 123);
             gbDialogues.Margin = new Padding(3, 4, 3, 4);
             gbDialogues.Name = "gbDialogues";
-            gbDialogues.Size = new Size(624, 422);
+            gbDialogues.Size = new Size(623, 422);
             gbDialogues.TabIndex = 1;
             gbDialogues.WrapContents = false;
             gbDialogues.Resize += gbDialogues_Resize;
@@ -189,7 +189,7 @@
             // 
             btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnSave.Enabled = false;
-            btnSave.Location = new Point(556, 553);
+            btnSave.Location = new Point(555, 553);
             btnSave.Margin = new Padding(3, 4, 3, 4);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(86, 31);
@@ -205,7 +205,7 @@
             logNameTranslation.Margin = new Padding(3, 4, 3, 4);
             logNameTranslation.Name = "logNameTranslation";
             logNameTranslation.PlaceholderText = "Translated log entry name....";
-            logNameTranslation.Size = new Size(624, 27);
+            logNameTranslation.Size = new Size(623, 27);
             logNameTranslation.TabIndex = 1;
             logNameTranslation.TextChanged += logNameTranslation_TextChanged;
             // 
@@ -216,7 +216,7 @@
             logNameOriginal.Margin = new Padding(3, 4, 3, 4);
             logNameOriginal.Name = "logNameOriginal";
             logNameOriginal.ReadOnly = true;
-            logNameOriginal.Size = new Size(625, 27);
+            logNameOriginal.Size = new Size(624, 27);
             logNameOriginal.TabIndex = 0;
             // 
             // MainForm

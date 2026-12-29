@@ -15,4 +15,4 @@
 
 # Features to add:
 - [x] button that copies entire dialogue, and button that copies entire translated dialogue
-- [ ] dark mode
+- [x] dark mode

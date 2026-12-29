@@ -24,6 +24,7 @@ namespace TMFDS_DialogueTranslator
         public MainForm()
         {
             InitializeComponent();
+            
             if (string.IsNullOrEmpty(Settings.Instance.InputFolder))
             {
                 filenames = [];
@@ -41,6 +42,7 @@ namespace TMFDS_DialogueTranslator
                 btnOpenFile.Enabled = false;
                 btnSave.Enabled = true;
             }
+            
         }
         public void PutDialogueIntoGUI()
         {
@@ -80,9 +82,15 @@ namespace TMFDS_DialogueTranslator
                 _ => "Error"
 
             };
+            if (!Settings.Instance.IsDarkTheme) { return; }
+
+            BackColor = SystemColors.WindowFrame;
+            lbFiles.BackColor = SystemColors.ControlDark;
+            labelDialogueType.ForeColor = SystemColors.Window;
+            logNameOriginal.BackColor = SystemColors.ControlDark;
+            logNameTranslation.BackColor = SystemColors.ControlDark;
+            gbDialogues.ForeColor = SystemColors.Control;
         }
-
-
 
         private void btnSave_Click(object sender, EventArgs e)
         {

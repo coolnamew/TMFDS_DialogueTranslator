@@ -32,6 +32,13 @@ namespace TMFDS_DialogueTranslator
             if (str.Length >0 && str[^1] == '@') { str = str.Substring(0, str.Length - 1); }
             Frame.translatedText = str;
             tbTranslation.Text = Frame.translatedText;
+            if (!Settings.Instance.IsDarkTheme) { return;}
+
+            speakerName.ForeColor = Color.White;
+            tbOriginal.BackColor = SystemColors.ControlDark;
+            tbTranslation.BackColor = SystemColors.ControlDark;
+            btnCopy.BackColor = SystemColors.ControlDark;
+            btnCopyTranslated.BackColor = SystemColors.ControlDark;
         }
 
         private void btnCopy_Click(object sender, EventArgs e)
