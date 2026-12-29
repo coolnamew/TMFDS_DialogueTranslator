@@ -17,6 +17,7 @@ namespace TMFDS_DialogueTranslator.View
             textBox9.Text = Settings.Instance.AcronimQ;
             textBox7.Text = Settings.Instance.InputFolder;
             textBox8.Text = Settings.Instance.OutputFolder;
+            cbDarkMode.Checked = Settings.Instance.IsDarkTheme;
 
             setupEnded = true;
         }
@@ -83,6 +84,12 @@ namespace TMFDS_DialogueTranslator.View
         {
             if (!setupEnded) { return; }
             Settings.Instance.AcronimD = textBox4.Text;
+        }
+
+        private void cbDarkMode_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!setupEnded) { return; }
+            Settings.Instance.IsDarkTheme = cbDarkMode.Checked;
         }
 
         private void SettingsForm_FormClosing(object sender, FormClosingEventArgs e)

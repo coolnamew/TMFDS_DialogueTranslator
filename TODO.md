@@ -14,5 +14,5 @@
 
 
 # Features to add:
-- [] button that copies entire dialogue, and button that copies entire translated dialogue
-- [] dark mode
+- [ ] button that copies entire dialogue, and button that copies entire translated dialogue
+- [ ] dark mode

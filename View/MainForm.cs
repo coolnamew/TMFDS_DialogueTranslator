@@ -24,11 +24,11 @@ namespace TMFDS_DialogueTranslator
         public MainForm()
         {
             InitializeComponent();
-            if (string.IsNullOrEmpty(Settings.Instance.InputFolder)) 
-            { 
+            if (string.IsNullOrEmpty(Settings.Instance.InputFolder))
+            {
                 filenames = [];
                 lbFiles.Items.Add("No input folder selected!");
-                return; 
+                return;
             }
             filenames = Directory.GetFiles(Settings.Instance.InputFolder);
             foreach (string filename in filenames)
@@ -55,7 +55,7 @@ namespace TMFDS_DialogueTranslator
             logNameTranslation.Text = CurrentDialogue.logNameTranslated;
             int fromTopInPixels = 0;
             foreach (DialogueFrame frame in CurrentDialogue.frames)
-                frameControls.Add(new(frame,this));
+                frameControls.Add(new(frame, this));
             foreach (var control in frameControls)
             {
                 this.gbDialogues.Controls.Add(control);
@@ -123,6 +123,8 @@ namespace TMFDS_DialogueTranslator
             PutDialogueIntoGUI();
             btnOpenFile.Enabled = false;
             btnSave.Enabled = true;
+            btnCopyOriginal.Enabled = true;
+            BtnCopyTranslated.Enabled = true;
             Settings.Instance.PreviousFile = filenames[lbFiles.SelectedIndex];
         }
 
@@ -158,6 +160,16 @@ namespace TMFDS_DialogueTranslator
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             Settings.Instance.Write();
+        }
+
+        private void btnCopyOriginal_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BtnCopyTranslated_Click(object sender, EventArgs e)
+        {
+
         }
     }
 
