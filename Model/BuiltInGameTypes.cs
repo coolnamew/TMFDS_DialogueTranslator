@@ -1,7 +1,4 @@
-﻿using System.Text;
-using System.Xml.Linq;
-
-namespace TMFDS_DialogueTranslator.Model
+﻿namespace TMFDS_DialogueTranslator.Model
 {
     public enum DialogueType
     {

@@ -1,5 +1,3 @@
-using TMFDS_DialogueTranslator.Model;
-
 namespace TMFDS_DialogueTranslator
 {
     internal static class Program
