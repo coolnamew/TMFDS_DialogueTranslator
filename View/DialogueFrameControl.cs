@@ -56,33 +56,6 @@ namespace TMFDS_DialogueTranslator
             Frame.translatedText = tbTranslation.Text;
         }
 
-        //private void btnAdd_Click(object sender, EventArgs e)
-        //{
-        //    AddDeleteForm form = new AddDeleteForm(Frame.dialogueParts,false);
-        //    DialogResult result = form.ShowDialog();
-        //    if (result == DialogResult.Cancel) { return; }
-        //    for (int i = 0; i < form.InputedAmount; i++)
-        //    {
-        //        Frame.dialogueParts.Insert(form.InputedIndex, new DialoguePart());
-        //    }
-        //    MainForm.PutDialogueIntoGUI();
-        //}
-
-        //private void btnRemove_Click(object sender, EventArgs e)
-        //{
-        //    AddDeleteForm form = new AddDeleteForm(Frame.dialogueParts,true);
-        //    DialogResult result = form.ShowDialog();
-        //    if (result == DialogResult.Cancel) { return; }
-        //    DeletedPart = Frame.dialogueParts[form.InputedIndex];
-        //    Frame.dialogueParts.RemoveAt(form.InputedIndex);
-        //    MainForm.PutDialogueIntoGUI();
-        //    btnSeeDeleted.Visible = true;
-        //}
-
-        //private void btnSeeDeleted_Click(object sender, EventArgs e)
-        //{
-        //    MessageBox.Show(string.Concat("$\n$\n$\n",DeletedPart.msgDelay, 
-        //        DeletedPart.charDelay, DeletedPart.clearPrev, DeletedPart.txt));
-        //}
+        
     }
 }

@@ -48,23 +48,31 @@ namespace TMFDS_DialogueTranslator.Model
             for (int num = str.IndexOf("$anim"); num != -1; num = str.IndexOf("$anim", num))
             {
                 int num2 = 6;
-                while (num + num2 >= str.Length)
-                {
-                    num2--;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
+                while (num + num2 >= str.Length)                
+                    num2--;                
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))               
                     num2++;
-                }
-                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))
-                {
-                    num2++;
-                }
+                if (num + num2 < str.Length && char.IsDigit(str[num + num2]))                
+                    num2++;                
                 anims.Add(str.Substring(num, num2));
                 str = str.Replace(str.Substring(num, num2), "$$");
             }
             if (str == null) { return ("", anims); }
             return (str, anims);
+        }
+        public static string SpeakerEnumToSettingsValue(Speaker value)
+        {
+            return value switch
+            {
+                Speaker.Alan => Settings.Instance.AcronimA,
+                Speaker.BScientist => Settings.Instance.AcronimB,
+                Speaker.Carrie => Settings.Instance.AcronimC,
+                Speaker.Doppler => Settings.Instance.AcronimD,
+                Speaker.AutoLog => Settings.Instance.AcronimL,
+                Speaker.Pilot => Settings.Instance.AcronimP,
+                Speaker.Qopilot => Settings.Instance.AcronimQ,
+                _ => "error",
+            };
         }
     }
 }

@@ -91,17 +91,7 @@
                 string result = "\"";
                 for (int i = 0; i < frames.Length; i++)
                 {
-                    result += frames[i].speaker switch
-                    {
-                        Speaker.Alan => Settings.Instance.AcronimA,
-                        Speaker.BScientist => Settings.Instance.AcronimB,
-                        Speaker.Carrie => Settings.Instance.AcronimC,
-                        Speaker.Doppler => Settings.Instance.AcronimD,
-                        Speaker.AutoLog => Settings.Instance.AcronimL,
-                        Speaker.Pilot => Settings.Instance.AcronimP,
-                        Speaker.Qopilot => Settings.Instance.AcronimQ,
-                        _ => "error",
-                    };
+                    result += Global.SpeakerEnumToSettingsValue(frames[i].speaker);
                     result += ": ";
                     if (frames[i].translatedText != "")
                         result += frames[i].translatedText;
@@ -122,7 +112,7 @@
         /// The actuall lines, separated by speaker
         /// </summary>
         public readonly DialogueFrame[] frames;
-        public DialogueChunk (bool _replay, string _logName, DialogueType _dialogueType, bool _isHint, int _uniqueID, int dialogueFrameCount)
+        public DialogueChunk(bool _replay, string _logName, DialogueType _dialogueType, bool _isHint, int _uniqueID, int dialogueFrameCount)
         {
             replay = _replay;
             logName = _logName.Trim().Trim('\"');
@@ -192,8 +182,8 @@
         {
             txt = "";
             charDelay = 0.0;
-            clearPrev= false;
-            msgDelay= 0.0;
+            clearPrev = false;
+            msgDelay = 0.0;
         }
     }
 }

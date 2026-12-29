@@ -283,10 +283,7 @@ namespace TMFDS_DialogueTranslator.Model
         private static string ReplaceFirst(string text, string search, string replace)
         {
             int pos = text.IndexOf(search);
-            if (pos < 0)
-            {
-                return text;
-            }
+            if (pos < 0) { return text; }
             return string.Concat(text.AsSpan(0, pos), replace, text.AsSpan(pos + search.Length));
         }
         

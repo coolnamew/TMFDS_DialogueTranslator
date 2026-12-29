@@ -175,17 +175,7 @@ namespace TMFDS_DialogueTranslator
             string result = "";
             foreach (DialogueFrameControl control in frameControls)
             {
-                result += control.Frame.speaker switch
-                {
-                    Speaker.Alan => Settings.Instance.AcronimA,
-                    Speaker.BScientist => Settings.Instance.AcronimB,
-                    Speaker.Carrie => Settings.Instance.AcronimC,
-                    Speaker.Doppler => Settings.Instance.AcronimD,
-                    Speaker.AutoLog => Settings.Instance.AcronimL,
-                    Speaker.Pilot => Settings.Instance.AcronimP,
-                    Speaker.Qopilot => Settings.Instance.AcronimQ,
-                    _ => "error",
-                };
+                result += Global.SpeakerEnumToSettingsValue(control.Frame.speaker);
                 result += ": ";
                 if (control.Frame.translatedText != "")
                     result += control.Frame.translatedText;
@@ -201,17 +191,7 @@ namespace TMFDS_DialogueTranslator
             string result = "";
             foreach (DialogueFrameControl control in frameControls)
             {
-                result += control.Frame.speaker switch
-                {
-                    Speaker.Alan => Settings.Instance.AcronimA,
-                    Speaker.BScientist => Settings.Instance.AcronimB,
-                    Speaker.Carrie => Settings.Instance.AcronimC,
-                    Speaker.Doppler => Settings.Instance.AcronimD,
-                    Speaker.AutoLog => Settings.Instance.AcronimL,
-                    Speaker.Pilot => Settings.Instance.AcronimP,
-                    Speaker.Qopilot => Settings.Instance.AcronimQ,
-                    _ => "error",
-                };
+                result += Global.SpeakerEnumToSettingsValue(control.Frame.speaker);
                 result += ": ";
                 if (control.OriginalText != "")
                     result += control.OriginalText;
