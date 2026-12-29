@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace TMFDS_DialogueTranslator.Model
@@ -94,9 +95,9 @@ namespace TMFDS_DialogueTranslator.Model
                     {
                         parts!.Add( new DialoguePart(
                             values["txt"],
-                            Convert.ToDouble(values["charDelay"]),
+                            Convert.ToDouble(values["charDelay"],CultureInfo.InvariantCulture),
                             StringToBool(values["clearPrev"]),
-                            Convert.ToDouble(value)
+                            Convert.ToDouble(value, CultureInfo.InvariantCulture)
                         ));
                         partsAdded++;
                         values.Clear();
@@ -105,7 +106,7 @@ namespace TMFDS_DialogueTranslator.Model
                     currentStage = ReadingStage.Frames;
                     chunk.frames[framesAdded] = new DialogueFrame(
                         speaker, 
-                        Convert.ToDouble(value), 
+                        Convert.ToDouble(value, CultureInfo.InvariantCulture), 
                         parts!
                     );
                     framesAdded++;
@@ -151,9 +152,9 @@ namespace TMFDS_DialogueTranslator.Model
                     {
                         parts.Add( new DialoguePart(
                             values["txt"],
-                            Convert.ToDouble(values["charDelay"]),
+                            Convert.ToDouble(values["charDelay"], CultureInfo.InvariantCulture),
                             StringToBool(values["clearPrev"]),
-                            Convert.ToDouble(value)
+                            Convert.ToDouble(value, CultureInfo.InvariantCulture)
                         ));
                         partsProcessed++;
                         values.Clear();

@@ -162,14 +162,56 @@ namespace TMFDS_DialogueTranslator
             Settings.Instance.Write();
         }
 
-        private void btnCopyOriginal_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void BtnCopyTranslated_Click(object sender, EventArgs e)
         {
+            string result = "";
+            foreach (DialogueFrameControl control in frameControls)
+            {
+                result += control.Frame.speaker switch
+                {
+                    Speaker.Alan => Settings.Instance.AcronimA,
+                    Speaker.BScientist => Settings.Instance.AcronimB,
+                    Speaker.Carrie => Settings.Instance.AcronimC,
+                    Speaker.Doppler => Settings.Instance.AcronimD,
+                    Speaker.AutoLog => Settings.Instance.AcronimL,
+                    Speaker.Pilot => Settings.Instance.AcronimP,
+                    Speaker.Qopilot => Settings.Instance.AcronimQ,
+                    _ => "error",
+                };
+                result += ": ";
+                if (control.Frame.translatedText != "")
+                    result += control.Frame.translatedText;
+                else
+                    result += "Not translated yet";
+                result += "\n\n";
+            }
+            Clipboard.SetText(result);
+        }
 
+        private void btnCopyOriginal_Click(object sender, EventArgs e)
+        {
+            string result = "";
+            foreach (DialogueFrameControl control in frameControls)
+            {
+                result += control.Frame.speaker switch
+                {
+                    Speaker.Alan => Settings.Instance.AcronimA,
+                    Speaker.BScientist => Settings.Instance.AcronimB,
+                    Speaker.Carrie => Settings.Instance.AcronimC,
+                    Speaker.Doppler => Settings.Instance.AcronimD,
+                    Speaker.AutoLog => Settings.Instance.AcronimL,
+                    Speaker.Pilot => Settings.Instance.AcronimP,
+                    Speaker.Qopilot => Settings.Instance.AcronimQ,
+                    _ => "error",
+                };
+                result += ": ";
+                if (control.OriginalText != "")
+                    result += control.OriginalText;
+                else
+                    result += "N/A";
+                result += "\n\n";
+            }
+            Clipboard.SetText(result);
         }
     }
 

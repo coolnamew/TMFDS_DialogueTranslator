@@ -5,6 +5,7 @@ namespace TMFDS_DialogueTranslator
 {
     public partial class DialogueFrameControl : UserControl
     {
+        public string OriginalText { get { return tbOriginal.Text; } }
         public DialogueFrame Frame { get; }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public MainForm MainForm { get; }
