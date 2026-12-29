@@ -24,6 +24,12 @@ namespace TMFDS_DialogueTranslator
         public MainForm()
         {
             InitializeComponent();
+            if (string.IsNullOrEmpty(Settings.Instance.InputFolder)) 
+            { 
+                filenames = [];
+                lbFiles.Items.Add("No input folder selected!");
+                return; 
+            }
             filenames = Directory.GetFiles(Settings.Instance.InputFolder);
             foreach (string filename in filenames)
                 lbFiles.Items.Add(filename.Split('\\').Last());
@@ -49,9 +55,7 @@ namespace TMFDS_DialogueTranslator
             logNameTranslation.Text = CurrentDialogue.logNameTranslated;
             int fromTopInPixels = 0;
             foreach (DialogueFrame frame in CurrentDialogue.frames)
-            {
                 frameControls.Add(new(frame,this));
-            }
             foreach (var control in frameControls)
             {
                 this.gbDialogues.Controls.Add(control);
@@ -60,9 +64,7 @@ namespace TMFDS_DialogueTranslator
             }
             //gbDialogues.Height = fromTopInPixels;
             foreach (var control in frameControls)
-            {
                 control.Width = gbDialogues.Width;
-            }
             labelDialogueType.Text = CurrentDialogue.dialogueType switch
             {
                 DialogueType.advancement => "Advancement",
@@ -99,9 +101,7 @@ namespace TMFDS_DialogueTranslator
         private void gbDialogues_Resize(object sender, EventArgs e)
         {
             foreach (var control in frameControls)
-            {
                 control.Width = Convert.ToInt32(gbDialogues.Width * 0.9);
-            }
         }
 
         private void btnSettings_Click(object sender, EventArgs e)
@@ -118,6 +118,7 @@ namespace TMFDS_DialogueTranslator
         private void btnOpenFile_Click(object sender, EventArgs e)
         {
             if (lbFiles.SelectedIndex == -1) { return; }
+            if (filenames.Length == 0) { return; }
             CurrentDialogue = DialogueFileManager.ReadDialogueFile(filenames[lbFiles.SelectedIndex]);
             PutDialogueIntoGUI();
             btnOpenFile.Enabled = false;
@@ -127,6 +128,11 @@ namespace TMFDS_DialogueTranslator
 
         private void btnInputFolder_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(Settings.Instance.InputFolder))
+            {
+                MessageBox.Show("No input folder selected");
+                return;
+            }
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
             {
                 FileName = Settings.Instance.InputFolder,
@@ -137,6 +143,11 @@ namespace TMFDS_DialogueTranslator
 
         private void btnOutputFolder_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(Settings.Instance.OutputFolder))
+            {
+                MessageBox.Show("No output folder selected");
+                return;
+            }
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
             {
                 FileName = Settings.Instance.OutputFolder,

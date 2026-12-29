@@ -6,6 +6,13 @@
 - [x] fix punctiation symbols being read as a part of next DialoguePart
 - [X] fix '@' symbol sometimes being added at the end of the string
 - [x] fix not reading the translated log name from the file
+- [x] fix programm crashing if no Settings.json file was found
+- [x] fix programm crashing if InputFolder is not set
+- [x] fix programm crashing if InputFolder is not set and 'Input' button was pressed
+- [x] fix programm crashing if OutputFolder is not set and 'Output' button was pressed
+- [x] fix programm crashing if InputFolder is not set and 'Open file' button was pressed
+
 
 # Features to add:
 - [] button that copies entire dialogue, and button that copies entire translated dialogue
+- [] dark mode

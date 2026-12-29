@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace TMFDS_DialogueTranslator.Model
@@ -21,7 +18,7 @@ namespace TMFDS_DialogueTranslator.Model
                 else
                 {
                     StreamReader reader = new(settingsFileName);
-                    string line = reader.ReadLine();
+                    string? line = reader.ReadLine();
                     if (line.IsWhiteSpace() || line == null) { throw new ArgumentNullException(); }
                     reader.Close();
                     instanse = JsonSerializer.Deserialize<Settings>(line);
